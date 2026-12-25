@@ -1,5 +1,7 @@
 # Wiring
 
+See the [electrical schematic](schematic.md) for the circuit symbols, supply rails, and relay contact and coil connections.
+
 The diagrams describe the 12 V brick and HW-64 build. Repeated net names are electrical connections across sections and sheets. A filled dot is a junction. The relay contact and coil marked K1 belong to the same relay.
 
 ## Sheet 1 · Power and independent heater limit

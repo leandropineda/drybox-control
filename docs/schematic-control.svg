@@ -1,0 +1,181 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 741" width="1080" height="741" role="img" aria-labelledby="title description">
+<title id="title">Drybox schematic · ESP32 and peripherals</title>
+<desc id="description">The ESP32 uses a 3.3 V I²C bus for the SHT31. U4 shifts SDA and SCL to 5 V for the LCD. The schematic also shows the encoder, circulation fan power and tach pull-up, and the heater and exhaust enable nets.</desc>
+<style>
+.wire,.symbol,.mechanical{fill:none;stroke:#1a4855;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.symbol{stroke:#243643}.mechanical{stroke:#657a82;stroke-width:1.5;stroke-dasharray:5 4}
+.part{fill:#f2f7f7;stroke:#243643;stroke-width:2}
+.point{fill:#1a4855}.terminal{fill:white;stroke:#243643;stroke-width:1.9}
+text{fill:#203642;font:18px system-ui,sans-serif}
+.heading{font-weight:700;font-size:26px}.ref{font-weight:700}
+.pin,.net{font:15px ui-monospace,monospace}.net{fill:#00596e;font-weight:700}
+.note{font-size:15px;fill:#3f5864}
+</style>
+<rect width="1080" height="741" fill="#fff"/>
+<text x="32" y="36" class="heading" text-anchor="start">Drybox schematic · ESP32 and peripherals</text>
+<polyline class="symbol" points="32,51 1048,51"/>
+<text x="32" y="77" class="note" text-anchor="start">Same-name labels connect electrically. +5V, GND and the two enable nets continue on the power sheet.</text>
+<g id="U1">
+<rect class="part" x="116" y="135" width="206" height="313"/>
+<text x="135" y="167" class="ref" text-anchor="start">U1 · ESP32 DevKit</text>
+<polyline class="wire" points="116,194 81,194 81,182"/>
+<polyline class="symbol" points="73,190 81,182 89,190"/>
+<text x="81" y="173" class="net" text-anchor="middle">+5V</text>
+<text x="126" y="199" class="pin" text-anchor="start">5V</text>
+<polyline class="wire" points="116,247 81,247"/>
+<polyline class="symbol" points="81,247 81,255"/>
+<polyline class="symbol" points="70,255 92,255"/>
+<polyline class="symbol" points="74,260 88,260"/>
+<polyline class="symbol" points="78,265 84,265"/>
+<text x="126" y="252" class="pin" text-anchor="start">GND</text>
+<polyline class="wire" points="116,312 81,312 81,300"/>
+<polyline class="symbol" points="73,308 81,300 89,308"/>
+<text x="81" y="291" class="net" text-anchor="middle">+3V3</text>
+<text x="126" y="317" class="pin" text-anchor="start">3V3</text>
+<text x="312" y="202" class="pin" text-anchor="end">GPIO21</text>
+<polyline class="wire" points="322,197 428,197"/>
+<text x="428" y="190" class="net" text-anchor="end">SDA_3V3</text>
+<text x="312" y="235" class="pin" text-anchor="end">GPIO22</text>
+<polyline class="wire" points="322,230 428,230"/>
+<text x="428" y="223" class="net" text-anchor="end">SCL_3V3</text>
+<text x="312" y="268" class="pin" text-anchor="end">GPIO32</text>
+<polyline class="wire" points="322,263 428,263"/>
+<text x="428" y="256" class="net" text-anchor="end">ENC_CLK</text>
+<text x="312" y="301" class="pin" text-anchor="end">GPIO33</text>
+<polyline class="wire" points="322,296 428,296"/>
+<text x="428" y="289" class="net" text-anchor="end">ENC_DT</text>
+<text x="312" y="334" class="pin" text-anchor="end">GPIO23</text>
+<polyline class="wire" points="322,329 428,329"/>
+<text x="428" y="322" class="net" text-anchor="end">ENC_SW</text>
+<text x="312" y="367" class="pin" text-anchor="end">GPIO27</text>
+<polyline class="wire" points="322,362 428,362"/>
+<text x="428" y="355" class="net" text-anchor="end">FAN_TACH</text>
+<text x="312" y="400" class="pin" text-anchor="end">GPIO25</text>
+<polyline class="wire" points="322,395 428,395"/>
+<text x="428" y="388" class="net" text-anchor="end">HEAT_EN</text>
+<text x="312" y="433" class="pin" text-anchor="end">GPIO26</text>
+<polyline class="wire" points="322,428 428,428"/>
+<text x="428" y="421" class="net" text-anchor="end">EXHAUST_EN</text>
+</g>
+<g id="ENC1">
+<rect class="part" x="116" y="521" width="206" height="156"/>
+<text x="135" y="554" class="ref" text-anchor="start">ENC1 · HW-040</text>
+<polyline class="wire" points="116,579 81,579 81,567"/>
+<polyline class="symbol" points="73,575 81,567 89,575"/>
+<text x="81" y="558" class="net" text-anchor="middle">+3V3</text>
+<text x="126" y="584" class="pin" text-anchor="start">+</text>
+<polyline class="wire" points="116,638 81,638"/>
+<polyline class="symbol" points="81,638 81,646"/>
+<polyline class="symbol" points="70,646 92,646"/>
+<polyline class="symbol" points="74,651 88,651"/>
+<polyline class="symbol" points="78,656 84,656"/>
+<text x="126" y="643" class="pin" text-anchor="start">GND</text>
+<text x="312" y="586" class="pin" text-anchor="end">CLK</text>
+<polyline class="wire" points="322,581 428,581"/>
+<text x="428" y="574" class="net" text-anchor="end">ENC_CLK</text>
+<text x="312" y="622" class="pin" text-anchor="end">DT</text>
+<polyline class="wire" points="322,617 428,617"/>
+<text x="428" y="610" class="net" text-anchor="end">ENC_DT</text>
+<text x="312" y="658" class="pin" text-anchor="end">SW</text>
+<polyline class="wire" points="322,653 428,653"/>
+<text x="428" y="646" class="net" text-anchor="end">ENC_SW</text>
+</g>
+<g id="U3">
+<rect class="part" x="565" y="135" width="180" height="158"/>
+<text x="584" y="167" class="ref" text-anchor="start">U3 · SHT31</text>
+<text x="584" y="191" class="note" text-anchor="start">I²C address 0x44</text>
+<polyline class="wire" points="460,217 565,217"/>
+<text x="460" y="210" class="net" text-anchor="start">SDA_3V3</text>
+<polyline class="wire" points="460,254 565,254"/>
+<text x="460" y="247" class="net" text-anchor="start">SCL_3V3</text>
+<text x="575" y="222" class="pin" text-anchor="start">SDA</text>
+<text x="575" y="259" class="pin" text-anchor="start">SCL</text>
+<text x="735" y="222" class="pin" text-anchor="end">VCC</text>
+<polyline class="wire" points="745,217 781,217 781,198"/>
+<polyline class="symbol" points="773,206 781,198 789,206"/>
+<text x="781" y="189" class="net" text-anchor="middle">+3V3</text>
+<text x="735" y="259" class="pin" text-anchor="end">GND</text>
+<polyline class="wire" points="745,254 781,254"/>
+<polyline class="symbol" points="781,254 781,262"/>
+<polyline class="symbol" points="770,262 792,262"/>
+<polyline class="symbol" points="774,267 788,267"/>
+<polyline class="symbol" points="778,272 784,272"/>
+</g>
+<g id="U4">
+<rect class="part" x="565" y="348" width="180" height="159"/>
+<text x="584" y="380" class="ref" text-anchor="start">U4 · Level shifter</text>
+<polyline class="wire" points="460,406 565,406"/>
+<text x="460" y="399" class="net" text-anchor="start">SDA_3V3</text>
+<polyline class="wire" points="745,406 874,406"/>
+<text x="809" y="399" class="net" text-anchor="middle">SDA_5V</text>
+<text x="575" y="411" class="pin" text-anchor="start">LV_SDA</text>
+<text x="735" y="411" class="pin" text-anchor="end">HV_SDA</text>
+<polyline class="wire" points="460,442 565,442"/>
+<text x="460" y="435" class="net" text-anchor="start">SCL_3V3</text>
+<polyline class="wire" points="745,442 874,442"/>
+<text x="809" y="435" class="net" text-anchor="middle">SCL_5V</text>
+<text x="575" y="447" class="pin" text-anchor="start">LV_SCL</text>
+<text x="735" y="447" class="pin" text-anchor="end">HV_SCL</text>
+<text x="575" y="484" class="pin" text-anchor="start">LV</text>
+<text x="735" y="484" class="pin" text-anchor="end">HV</text>
+<polyline class="wire" points="565,479 530,479 530,467"/>
+<polyline class="symbol" points="522,475 530,467 538,475"/>
+<text x="530" y="458" class="net" text-anchor="middle">+3V3</text>
+<polyline class="wire" points="745,479 784,479 784,465"/>
+<polyline class="symbol" points="776,473 784,465 792,473"/>
+<text x="784" y="456" class="net" text-anchor="middle">+5V</text>
+<text x="655" y="499" class="pin" text-anchor="middle">GND</text>
+<polyline class="symbol" points="655,507 655,515"/>
+<polyline class="symbol" points="644,515 666,515"/>
+<polyline class="symbol" points="648,520 662,520"/>
+<polyline class="symbol" points="652,525 658,525"/>
+</g>
+<g id="LCD1">
+<rect class="part" x="874" y="348" width="170" height="159"/>
+<text x="887" y="379" class="ref" text-anchor="start">LCD1 · 16×2 LCD</text>
+<text x="884" y="411" class="pin" text-anchor="start">SDA</text>
+<text x="884" y="447" class="pin" text-anchor="start">SCL</text>
+<text x="1029" y="435" class="note" text-anchor="end">PCF8574</text>
+<text x="1029" y="455" class="note" text-anchor="end">0x27</text>
+<text x="1016" y="365" class="pin" text-anchor="middle">VCC</text>
+<text x="908" y="499" class="pin" text-anchor="middle">GND</text>
+<polyline class="symbol" points="908,507 908,515"/>
+<polyline class="symbol" points="897,515 919,515"/>
+<polyline class="symbol" points="901,520 915,520"/>
+<polyline class="symbol" points="905,525 911,525"/>
+<polyline class="wire" points="1016,348 1016,319"/>
+<polyline class="symbol" points="1008,327 1016,319 1024,327"/>
+<text x="1016" y="310" class="net" text-anchor="middle">+5V</text>
+</g>
+<g id="M1">
+<rect class="part" x="565" y="557" width="180" height="120"/>
+<text x="584" y="587" class="ref" text-anchor="start">M1 · 5 V Noctua</text>
+<polyline class="wire" points="565,619 530,619 530,607"/>
+<polyline class="symbol" points="522,615 530,607 538,615"/>
+<text x="530" y="598" class="net" text-anchor="middle">+5V</text>
+<text x="575" y="624" class="pin" text-anchor="start">+5V</text>
+<polyline class="wire" points="565,653 530,653"/>
+<polyline class="symbol" points="530,653 530,661"/>
+<polyline class="symbol" points="519,661 541,661"/>
+<polyline class="symbol" points="523,666 537,666"/>
+<polyline class="symbol" points="527,671 533,671"/>
+<text x="575" y="658" class="pin" text-anchor="start">GND</text>
+<text x="735" y="624" class="pin" text-anchor="end">TACH</text>
+<text x="735" y="658" class="pin" text-anchor="end">PWM</text>
+<polyline class="wire" points="745,619 954,619"/>
+<text x="954" y="610" class="net" text-anchor="end">FAN_TACH</text>
+<circle class="point" cx="809" cy="619" r="4"/>
+<polyline class="wire" points="809,619 809,606"/>
+<rect class="part" x="802" y="572" width="14" height="34"/>
+<polyline class="wire" points="809,572 809,551"/>
+<polyline class="symbol" points="801,559 809,551 817,559"/>
+<text x="809" y="542" class="net" text-anchor="middle">+3V3</text>
+<text x="826" y="568" class="ref" text-anchor="start">R3</text>
+<text x="826" y="588" class="note" text-anchor="start">10 kΩ</text>
+<polyline class="wire" points="745,653 773,653"/>
+<polyline class="symbol" points="773,650 779,656"/>
+<polyline class="symbol" points="773,656 779,650"/>
+<text x="788" y="658" class="note" text-anchor="start">open on 4-pin fan</text>
+</g>
+<text x="32" y="718" class="note" text-anchor="start">Power the DevKit from USB or its 5V header. Follow the exact fan and module pin markings.</text>
+</svg>
