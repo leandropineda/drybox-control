@@ -80,8 +80,8 @@ script:
           drybox.update(now);
           if (id(heater).state != drybox.heating())
             id(heater).control(drybox.heating());
-          if (id(exhaust).state != drybox.exhaust(now))
-            id(exhaust).control(drybox.exhaust(now));
+          if (id(exhaust).state != drybox.exhaust())
+            id(exhaust).control(drybox.exhaust());
 
 interval:
   - interval: 100ms
@@ -107,7 +107,7 @@ sensor:
       filters:
         - timeout: 5s
 
-  # A two-pulse-per-revolution tachometer on the always-powered 5 V Noctua.
+  # Each Noctua tach outputs two pulses per revolution. R3 and R4 pull up to 3.3 V.
   - platform: pulse_counter
     id: circulation_rpm
     name: Circulation Fan Speed
@@ -124,7 +124,26 @@ sensor:
       - multiply: 0.5
     on_value:
       then:
-        - lambda: drybox.sample_fan(x, millis());
+        - lambda: drybox.sample_circulation(x, millis());
+        - script.execute: update_outputs
+
+  - platform: pulse_counter
+    id: exhaust_rpm
+    name: Exhaust Fan Speed
+    pin:
+      number: GPIO19
+      mode: INPUT_PULLUP
+    count_mode:
+      rising_edge: DISABLE
+      falling_edge: INCREMENT
+    update_interval: 1s
+    unit_of_measurement: rpm
+    accuracy_decimals: 0
+    filters:
+      - multiply: 0.5
+    on_value:
+      then:
+        - lambda: drybox.sample_exhaust(x, millis());
         - script.execute: update_outputs
 
   - platform: rotary_encoder

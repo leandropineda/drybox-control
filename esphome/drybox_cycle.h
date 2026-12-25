@@ -21,10 +21,12 @@ class DryboxCycle {
     have_temperature_ = true;
   }
 
-  void sample_fan(float rpm, uint32_t now) {
-    fan_rpm_ = rpm;
-    fan_at_ = now;
-    have_fan_ = true;
+  void sample_circulation(float rpm, uint32_t now) { circulation_ = {rpm, now, true}; }
+
+  void sample_exhaust(float rpm, uint32_t now) {
+    // Ignore the first partial pulse-counter interval after power is switched on.
+    if (exhaust_on_ && now - exhaust_started_at_ >= TACH_INTERVAL_MS)
+      exhaust_tach_ = {rpm, now, true};
   }
 
   void turn(int direction) {
@@ -44,7 +46,7 @@ class DryboxCycle {
     if (update_in_progress_)
       return;
     if (fault_ != Fault::None) {
-      if (temperature_ok(now) && temperature_ <= RESET_BELOW_C && fan_ok(now))
+      if (temperature_ok(now) && temperature_ <= RESET_BELOW_C && circulation_.ok(now))
         fault_ = Fault::None;
       return;
     }
@@ -67,6 +69,8 @@ class DryboxCycle {
     }
     running_ = true;
     cycle_started_at_ = now;
+    exhaust_verified_ = false;
+    set_exhaust(true, now);
   }
 
   void stop_for_update(uint32_t now) {
@@ -80,10 +84,19 @@ class DryboxCycle {
   void update(uint32_t now) {
     if (cooling_ && now - cooling_started_at_ >= COOLING_MS)
       cooling_ = false;
+    const uint32_t elapsed = now - cycle_started_at_;
+    set_exhaust(cooling_ || (running_ && (!exhaust_verified_ || elapsed % PURGE_INTERVAL_MS < PURGE_MS)), now);
 
     if (temperature_ok(now) && temperature_ >= HIGH_LIMIT_C) {
       trip(Fault::Overtemperature, now);
       return;
+    }
+    if (exhaust_on_ && now - exhaust_started_at_ >= EXHAUST_SPINUP_MS) {
+      if (!exhaust_tach_.ok(now)) {
+        trip(Fault::ExhaustFan, now);
+        return;
+      }
+      exhaust_verified_ = true;
     }
     if (!running_)
       return;
@@ -98,8 +111,8 @@ class DryboxCycle {
       return;
     }
 
-    if (heater_enabled_) {
-      // Heat with a one-degree hysteresis. Ventilation never sets heater power.
+    if (heater_enabled_ && exhaust_verified_) {
+      // The initial purge proves both fans before the thermostat can call for heat.
       heating_ = temperature_ < (heating_ ? target_ : target_ - 1.0f);
       check_heat_progress(now);
     }
@@ -107,10 +120,7 @@ class DryboxCycle {
 
   bool heating() const { return heating_; }
 
-  bool exhaust(uint32_t now) const {
-    const uint32_t elapsed = now - cycle_started_at_;
-    return cooling_ || (running_ && elapsed >= PURGE_INTERVAL_MS && elapsed % PURGE_INTERVAL_MS < PURGE_MS);
-  }
+  bool exhaust() const { return exhaust_on_; }
 
   uint32_t seconds_remaining(uint32_t now) const {
     const uint32_t elapsed = now - cycle_started_at_;
@@ -143,8 +153,10 @@ class DryboxCycle {
         return "None";
       case Fault::Temperature:
         return "Sensor fault";
-      case Fault::Fan:
-        return "Fan RPM fault";
+      case Fault::CirculationFan:
+        return "Circulation RPM";
+      case Fault::ExhaustFan:
+        return "Exhaust fan RPM";
       case Fault::Overtemperature:
         return "Overtemperature";
       case Fault::NoHeating:
@@ -156,7 +168,7 @@ class DryboxCycle {
   bool faulted() const { return fault_ != Fault::None; }
 
  private:
-  enum class Fault { None, Temperature, Fan, Overtemperature, NoHeating };
+  enum class Fault { None, Temperature, CirculationFan, ExhaustFan, Overtemperature, NoHeating };
 
   static constexpr int MIN_TARGET_C = 35;
   static constexpr int MAX_TARGET_C = 55;
@@ -164,12 +176,25 @@ class DryboxCycle {
   static constexpr int MAX_DURATION_MINUTES = 12 * 60;
   static constexpr uint32_t SAMPLE_TIMEOUT_MS = 5000;
   static constexpr uint32_t HEAT_PROGRESS_MS = 10 * 60 * 1000;
+  static constexpr uint32_t TACH_INTERVAL_MS = 1000;
+  static constexpr uint32_t EXHAUST_SPINUP_MS = 5000;
   static constexpr uint32_t PURGE_INTERVAL_MS = 5 * 60 * 1000;
   static constexpr uint32_t PURGE_MS = 20 * 1000;
   static constexpr uint32_t COOLING_MS = 30 * 1000;
   static constexpr float HIGH_LIMIT_C = 60.0f;
   static constexpr float RESET_BELOW_C = 55.0f;
   static constexpr float FAN_MIN_RPM = 500.0f;
+
+  struct FanTach {
+    float rpm = 0;
+    uint32_t sampled_at = 0;
+    bool seen = false;
+
+    bool ok(uint32_t now) const {
+      return seen && now - sampled_at < SAMPLE_TIMEOUT_MS &&
+             std::isfinite(rpm) && rpm >= FAN_MIN_RPM && rpm <= 5000.0f;
+    }
+  };
 
   uint32_t cycle_duration_ms() const { return static_cast<uint32_t>(duration_minutes_) * 60000; }
 
@@ -178,17 +203,22 @@ class DryboxCycle {
            std::isfinite(temperature_) && temperature_ >= -20.0f;
   }
 
-  bool fan_ok(uint32_t now) const {
-    return have_fan_ && now - fan_at_ < SAMPLE_TIMEOUT_MS &&
-           std::isfinite(fan_rpm_) && fan_rpm_ >= FAN_MIN_RPM && fan_rpm_ <= 5000.0f;
-  }
-
   Fault check_inputs(uint32_t now) const {
     if (!temperature_ok(now))
       return Fault::Temperature;
     if (temperature_ >= HIGH_LIMIT_C)
       return Fault::Overtemperature;
-    return fan_ok(now) ? Fault::None : Fault::Fan;
+    return circulation_.ok(now) ? Fault::None : Fault::CirculationFan;
+  }
+
+  void set_exhaust(bool on, uint32_t now) {
+    if (on == exhaust_on_)
+      return;
+    exhaust_on_ = on;
+    if (on) {
+      exhaust_started_at_ = now;
+      exhaust_tach_ = {};
+    }
   }
 
   void finish(uint32_t now) {
@@ -197,6 +227,7 @@ class DryboxCycle {
     checking_heat_progress_ = false;
     cooling_ = true;
     cooling_started_at_ = now;
+    set_exhaust(true, now);
   }
 
   void trip(Fault fault, uint32_t now) {
@@ -230,15 +261,17 @@ class DryboxCycle {
   bool running_ = false;
   bool heating_ = false;
   bool cooling_ = false;
+  bool exhaust_on_ = false;
+  bool exhaust_verified_ = false;
   bool have_temperature_ = false;
-  bool have_fan_ = false;
   bool checking_heat_progress_ = false;
   bool update_in_progress_ = false;
   float temperature_ = 0;
-  float fan_rpm_ = 0;
+  FanTach circulation_;
+  FanTach exhaust_tach_;
   float progress_temperature_ = 0;
   uint32_t temperature_at_ = 0;
-  uint32_t fan_at_ = 0;
+  uint32_t exhaust_started_at_ = 0;
   uint32_t progress_at_ = 0;
   uint32_t cycle_started_at_ = 0;
   uint32_t cooling_started_at_ = 0;

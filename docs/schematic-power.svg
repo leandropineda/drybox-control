@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 667" width="1080" height="667" role="img" aria-labelledby="title description">
 <title id="title">Drybox schematic · power and protection</title>
-<desc id="description">The 12 V input feeds three branches. The heater uses K1 normally open contacts and the Q1 low-side module. F2 protects M2, the exhaust fan. F3 protects the buck and the K1 relay coil. The normally closed thermal cutoff is in series with that coil. D1 and D2 have cathodes at the positive ends of the coil and exhaust fan. The buck supplies 5 V to M1, the continuously powered circulation fan.</desc>
+<desc id="description">The 12 V input feeds the heater and the buck and limit circuit. The heater uses K1 normally open contacts and the Q1 low-side module. F2 and Q2 feed the 5 V exhaust fan M2 from the regulated rail. F3 protects the buck and the K1 relay coil. The normally closed thermal cutoff is in series with that coil. D1 and D2 have cathodes at the positive ends of the coil and exhaust fan. The buck supplies 5 V to M1, the continuously powered circulation fan.</desc>
 <style>
 .wire,.symbol,.mechanical{fill:none;stroke:#1a4855;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
 .symbol{stroke:#243643}.mechanical{stroke:#657a82;stroke-width:1.5;stroke-dasharray:5 4}
@@ -87,60 +87,60 @@ text{fill:#203642;font:18px system-ui,sans-serif}
 <polyline class="wire" points="372,418 372,447"/>
 <text x="391" y="390" class="ref" text-anchor="start">H1</text>
 <text x="391" y="411" class="note" text-anchor="start">50 W PTC</text>
-<circle class="point" cx="527" cy="140" r="4"/>
-<polyline class="wire" points="527,140 527,190"/>
-<rect class="part" x="520" y="190" width="14" height="36"/>
-<polyline class="symbol" points="527,190 527,226"/>
-<text x="541" y="213" class="ref" text-anchor="start">F2</text>
-<polyline class="wire" points="527,226 527,294"/>
-<text x="538" y="276" class="net" text-anchor="start">EXHAUST_12V</text>
 <g id="Q2">
-<rect class="part" x="466" y="294" width="122" height="255"/>
-<polyline class="wire" points="527,294 527,331 588,331"/>
-<polyline class="wire" points="588,447 561,447 561,466"/>
-<polyline class="wire" points="561,508 561,549"/>
-<circle class="terminal" cx="561" cy="470" r="3.5"/>
-<circle class="terminal" cx="561" cy="505" r="3.5"/>
-<polyline class="symbol" points="562,502 574,478"/>
-<polyline class="mechanical" points="466,480 498,480 498,490 567,490"/>
-<text x="479" y="358" class="ref" text-anchor="start">Q2</text>
-<text x="479" y="379" class="note" text-anchor="start">MOSFET</text>
-<text x="518" y="314" class="pin" text-anchor="end">VIN+</text>
-<text x="582" y="323" class="pin" text-anchor="end">OUT+</text>
-<text x="582" y="440" class="pin" text-anchor="end">OUT−</text>
-<text x="472" y="473" class="pin" text-anchor="start">TRIG</text>
-<text x="472" y="525" class="pin" text-anchor="start">SIG GND</text>
-<text x="552" y="540" class="pin" text-anchor="end">VIN−</text>
-<polyline class="wire" points="588,331 629,331"/>
-<polyline class="wire" points="588,447 629,447"/>
-<polyline class="wire" points="466,480 354,480"/>
-<text x="354" y="471" class="net" text-anchor="start">EXHAUST_EN</text>
-<circle class="point" cx="445" cy="480" r="4"/>
-<polyline class="wire" points="445,480 445,537"/>
-<rect class="part" x="438" y="537" width="14" height="34"/>
-<text x="436" y="555" class="ref" text-anchor="end">R2</text>
-<text x="436" y="573" class="note" text-anchor="end">10 kΩ</text>
-<polyline class="wire" points="445,571 445,599"/>
-<polyline class="wire" points="466,520 460,520 460,599"/>
-<polyline class="wire" points="561,549 561,599"/>
-<circle class="point" cx="445" cy="599" r="4"/>
-<circle class="point" cx="460" cy="599" r="4"/>
-<circle class="point" cx="561" cy="599" r="4"/>
+<text x="540" y="170" class="net" text-anchor="middle">+5V</text>
+<polyline class="symbol" points="532,187 540,179 548,187"/>
+<polyline class="wire" points="540,179 540,196"/>
+<rect class="part" x="533" y="196" width="14" height="36"/>
+<polyline class="symbol" points="540,196 540,232"/>
+<text x="554" y="219" class="ref">F2</text>
+<polyline class="wire" points="540,232 540,286"/>
+<polyline class="wire" points="540,246 648,246 648,260"/>
+<circle class="point" cx="540" cy="246" r="4"/>
+<path class="symbol" d="M637 260H659 M637 269H659 M648 269V290 M637 290H659 M641 295H655 M645 300H651"/>
+<text x="667" y="264" class="ref">C1</text>
+<text x="667" y="284" class="note">10 µF</text>
+<rect class="part" x="474" y="286" width="133" height="117"/>
+<text x="486" y="326" class="ref">Q2</text>
+<text x="545" y="305" class="pin" text-anchor="end">VIN</text>
+<text x="598" y="317" class="pin" text-anchor="end">VOUT</text>
+<text x="598" y="347" class="pin" text-anchor="end">QOD</text>
+<text x="482" y="347" class="pin">ON</text>
+<text x="482" y="378" class="note">CT open</text>
+<text x="541" y="395" class="pin" text-anchor="middle">GND</text>
+<polyline class="wire" points="541,403 541,427"/>
+<path class="symbol" d="M530 427H552 M534 432H548 M538 437H544"/>
+<polyline class="wire" points="474,352 401,352"/>
+<text x="380" y="343" class="net">EXHAUST_EN</text>
+<circle class="point" cx="463" cy="352" r="4"/>
+<polyline class="wire" points="463,352 463,419"/>
+<rect class="part" x="456" y="419" width="14" height="34"/>
+<text x="477" y="431" class="ref">R2</text>
+<text x="477" y="451" class="note">10 kΩ</text>
+<polyline class="wire" points="463,453 463,468"/>
+<path class="symbol" d="M452 468H474 M456 473H470 M460 478H466"/>
+<polyline class="wire" points="607,323 665,323 665,464 550,464 550,501"/>
+<polyline class="wire" points="607,351 642,351 642,323"/>
+<circle class="point" cx="642" cy="323" r="4"/>
+<text x="675" y="452" class="net">M2_5V</text>
 </g>
-<polyline class="wire" points="629,331 629,373"/>
-<polyline class="wire" points="629,417 629,447"/>
-<circle class="part" cx="629" cy="395" r="22"/>
-<text x="629" y="401" class="pin" text-anchor="middle">M</text>
-<text x="597" y="358" class="ref" text-anchor="start">M2</text>
-<text x="605" y="476" class="note" text-anchor="start">12 V exhaust</text>
-<circle class="point" cx="629" cy="331" r="4"/>
-<circle class="point" cx="629" cy="447" r="4"/>
-<polyline class="wire" points="629,331 691,331 691,379"/>
-<polyline class="symbol" points="680,379 702,379"/>
-<polyline class="symbol" points="691,379 681,398 701,398 691,379"/>
-<text x="708" y="394" class="ref" text-anchor="start">D2</text>
-<text x="708" y="375" class="pin" text-anchor="start">K</text>
-<polyline class="wire" points="691,398 691,447 629,447"/>
+<g id="M2">
+<circle class="part" cx="550" cy="523" r="22"/>
+<text x="550" y="529" class="pin" text-anchor="middle">M</text>
+<text x="582" y="550" class="ref">M2</text>
+<text x="582" y="572" class="note">5 V exhaust</text>
+<polyline class="wire" points="528,523 396,523"/>
+<text x="396" y="515" class="net">M2_TACH</text>
+<polyline class="wire" points="550,545 550,599"/>
+<circle class="point" cx="550" cy="599" r="4"/>
+<circle class="point" cx="665" cy="464" r="4"/>
+<polyline class="wire" points="665,464 692,464 692,507"/>
+<path class="symbol" d="M681 507H703 M692 507L682 526H702Z"/>
+<text x="707" y="520" class="ref">D2</text>
+<text x="707" y="501" class="pin">K</text>
+<polyline class="wire" points="692,526 692,599"/>
+<circle class="point" cx="692" cy="599" r="4"/>
+</g>
 <polyline class="wire" points="823,140 823,190"/>
 <rect class="part" x="816" y="190" width="14" height="36"/>
 <polyline class="symbol" points="823,190 823,226"/>
@@ -187,11 +187,11 @@ text{fill:#203642;font:18px system-ui,sans-serif}
 <circle class="part" cx="930" cy="532" r="21"/>
 <text x="930" y="538" class="pin" text-anchor="middle">M</text>
 <polyline class="wire" points="909,532 803,532"/>
-<text x="803" y="524" class="net" text-anchor="start">FAN_TACH</text>
+<text x="803" y="524" class="net" text-anchor="start">M1_TACH</text>
 <polyline class="wire" points="930,553 930,599"/>
 <circle class="point" cx="930" cy="599" r="4"/>
 <text x="803" y="556" class="ref" text-anchor="start">M1</text>
 <text x="803" y="578" class="note" text-anchor="start">5 V circulation</text>
 </g>
-<text x="32" y="644" class="note" text-anchor="start">Q1 and Q2 show the functional switching paths of the modules. All GND symbols share a common return.</text>
+<text x="32" y="644" class="note" text-anchor="start">Q2 is a TPS22918 high-side load switch. The two separate tach pull-ups are on the ESP32 sheet.</text>
 </svg>

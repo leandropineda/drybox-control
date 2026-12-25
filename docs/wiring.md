@@ -4,7 +4,7 @@ See the [electrical schematic](schematic.md) for the circuit symbols, supply rai
 
 The diagrams describe the 12 V brick and HW-64 build. Repeated net names are electrical connections across sections and sheets. A filled dot is a junction. The relay contact and coil marked K1 belong to the same relay.
 
-Sheet 1 shows both fans together. The fan section includes the M1 tach connection to GPIO27. R3 is the same 10 kΩ pull-up shown on sheet 2.
+Sheet 1 shows both fans together. R3 is the same 10 kΩ pull-up shown for M1 on sheet 2.
 
 ## Sheet 1 · Power and independent heater limit
 
@@ -12,22 +12,35 @@ Sheet 1 shows both fans together. The fan section includes the M1 tach connectio
 
 [Open full-size wiring diagram with both fans](wiring-power.svg)
 
-M2 uses the two-wire 12 V exhaust fan's power leads. It has no tach output. Home Assistant reports the Q2 on/off command for M2 and measured RPM for M1. The heater interlock uses M1's RPM.
+Use 3-pin NF-A6x15 5V fans for M1 and M2. The buck supplies both fans. M1 has constant power. Q2 switches the positive 5 V feed to M2 and leaves its ground tied to the ESP32 ground for tach feedback. Before powering M2, use the 5 V load-switch wiring on this sheet. The older 12 V exhaust wiring exceeds the Noctua's supply rating.
 
 The normally closed temperature limit TCO1 carries only K1 coil current. If TCO1 opens, K1 releases and its normally open contact removes 12 V from Q1 and the heater. Q1 independently switches the heater's low side during normal operation. K1 stays energized while the drybox is powered and the temperature limit is closed.
 
 | Net or point | Connections |
 | --- | --- |
 | +12_RAW | J1 positive to F1 input. Locate F1 close to the power inlet. |
-| +12_FUSED | F1 output to K1 terminal 30, F2 input, and F3 input. |
+| +12_FUSED | F1 output to K1 terminal 30 and F3 input. |
 | HEAT_12V | K1 normally open terminal 87 to Q1 VIN+. Q1 OUT+ and OUT− go to H1. |
-| EXHAUST_12V | F2 output to Q2 VIN+. Q2 OUT+ and OUT− go to M2. D2 cathode goes to OUT+ and anode to OUT−. |
 | CTRL_12V | F3 output to U2 IN+ and TCO1 input. |
 | K1 coil + | TCO1 output to K1 terminal 86 and D1 cathode. Terminal 85 and D1 anode go to ground. |
-| +5V | U2 OUT+ set to 5.0 V. Feeds the DevKit 5 V input, M1, the LCD, and the level shifter's high-voltage side. |
-| GND | J1 negative, Q1 and Q2 VIN− and signal grounds, K1 terminal 85, buck ground, and control wiring ground. Use a distribution point for power returns so heater and fan current stays out of the ESP32 signal wiring. |
+| +5V | U2 OUT+ set to 5.0 V. Feeds the DevKit 5 V input, M1 pin 2, F2 input, the LCD, and the level shifter's high-voltage side. |
+| M2_5V | Q2 VOUT to M2 pin 2. D2 cathode goes to M2_5V and anode to GND. |
+| GND | J1 negative, Q1 VIN− and signal ground, Q2 GND, both fans' pin 1, K1 terminal 85, buck ground, and control wiring ground. Use a distribution point for power returns so heater and fan current stays out of the ESP32 signal wiring. |
 
-The drawings assume XY-MOS-style modules with separate load terminals and low-side switching. Check your boards' marked terminals, default-off behavior, 3.3 V trigger compatibility, and voltage drop under load. If one module uses an isolated trigger input, follow its documented input return wiring and recheck reset behavior.
+The Q1 drawing assumes an XY-MOS-style module with separate load terminals and low-side switching. Check its terminal markings, default-off behavior, 3.3 V trigger compatibility, and voltage drop under load. If its trigger input is isolated, follow the module's documented input return wiring and recheck reset behavior.
+
+### Q2 TPS22918 connections
+
+| Pin on the IC | Connection |
+| --- | --- |
+| 1 VIN | F2 output from the regulated 5 V rail. Place C1 from VIN to GND next to the IC. |
+| 2 GND | Shared GND. |
+| 3 ON | GPIO26 with R2, 10 kΩ, to GND. |
+| 4 CT | Open for the default rise time. |
+| 5 QOD | Connect to VOUT for output discharge when Q2 is off. |
+| 6 VOUT | M2_5V. |
+
+Match the labels of a populated load-switch module to this table. R2 holds ON low during reset. With the heater disconnected, check that M2 stops when commanded off and both fans stay within their supply rating during switching. [TPS22918 datasheet](https://www.ti.com/lit/ds/symlink/tps22918.pdf)
 
 Mount the fuse holders outside the heated chamber. Keep the 12 V high-current wiring physically clear of the encoder, I²C, and tachometer wiring.
 
@@ -44,10 +57,11 @@ Mount the fuse holders outside the heated chamber. Keep the 12 V high-current wi
 | U4 HV SDA and SCL | LCD1 SDA and SCL. The LCD and U4 HV use 5 V with shared ground. If the backpack is verified to use 3.3 V logic, use a compatible direct bus connection. |
 | GPIO32, GPIO33, GPIO23 | HW-040 CLK, DT, and push switch respectively. Connect its supply to 3.3 V and its ground to GND. |
 | GPIO27 | M1 tach output with R3 pull-up to 3.3 V. The firmware expects two pulses per revolution. On the 3-pin NF-A6x15 5V, connect pin 1 to GND, pin 2 to the regulated 5 V rail, and pin 3 to the tach input. |
+| GPIO19 | M2 tach output with its own R4 pull-up to 3.3 V. Connect pin 1 to GND, pin 2 to M2_5V, and pin 3 to GPIO19. |
 | GPIO25 | Heater MOSFET Q1 TRIG. R1 pulls this input to GND in hardware when the GPIO is high impedance. |
-| GPIO26 | Exhaust MOSFET Q2 TRIG. R2 pulls this input to GND in hardware when the GPIO is high impedance. |
+| GPIO26 | Q2 high-side load-switch ON. R2 holds this input low when the GPIO is high impedance. |
 
-Use the fan's connector pinout for its exact model. If using the compatible 5 V four-pin PWM variant, leave its PWM wire open for full speed. Confirm stable RPM while the fan is mounted and check the airflow direction. RPM indicates that the rotor is turning. The independent heater limit also protects against hazards such as a blocked air path.
+Use the fan's connector pinout for its exact model. Confirm stable RPM and correct airflow direction with both fans mounted. RPM indicates that the rotors are turning. Verify the independent thermal cutoff separately.
 
 ## Commissioning the heater
 

@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 741" width="1080" height="741" role="img" aria-labelledby="title description">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 905" width="1080" height="905" role="img" aria-labelledby="title description">
 <title id="title">Drybox schematic · ESP32 and peripherals</title>
-<desc id="description">The ESP32 uses a 3.3 V I²C bus for the SHT31. U4 shifts SDA and SCL to 5 V for the LCD. The schematic also shows the encoder, circulation fan power and tach pull-up, and the heater and exhaust enable nets.</desc>
+<desc id="description">The ESP32 uses a 3.3 V I²C bus for the SHT31. U4 shifts SDA and SCL to 5 V for the LCD. The schematic also shows the encoder, both fans and their tach pull-ups, and the heater and exhaust enable nets.</desc>
 <style>
 .wire,.symbol,.mechanical{fill:none;stroke:#1a4855;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
 .symbol{stroke:#243643}.mechanical{stroke:#657a82;stroke-width:1.5;stroke-dasharray:5 4}
@@ -11,12 +11,12 @@ text{fill:#203642;font:18px system-ui,sans-serif}
 .pin,.net{font:15px ui-monospace,monospace}.net{fill:#00596e;font-weight:700}
 .note{font-size:15px;fill:#3f5864}
 </style>
-<rect width="1080" height="741" fill="#fff"/>
+<rect width="1080" height="905" fill="#fff"/>
 <text x="32" y="36" class="heading" text-anchor="start">Drybox schematic · ESP32 and peripherals</text>
 <polyline class="symbol" points="32,51 1048,51"/>
 <text x="32" y="77" class="note" text-anchor="start">Same-name labels connect electrically. +5V, GND and the two enable nets continue on the power sheet.</text>
 <g id="U1">
-<rect class="part" x="116" y="135" width="206" height="313"/>
+<rect class="part" x="116" y="135" width="206" height="346"/>
 <text x="135" y="167" class="ref" text-anchor="start">U1 · ESP32 DevKit</text>
 <polyline class="wire" points="116,194 81,194 81,182"/>
 <polyline class="symbol" points="73,190 81,182 89,190"/>
@@ -49,13 +49,16 @@ text{fill:#203642;font:18px system-ui,sans-serif}
 <text x="428" y="322" class="net" text-anchor="end">ENC_SW</text>
 <text x="312" y="367" class="pin" text-anchor="end">GPIO27</text>
 <polyline class="wire" points="322,362 428,362"/>
-<text x="428" y="355" class="net" text-anchor="end">FAN_TACH</text>
+<text x="428" y="355" class="net" text-anchor="end">M1_TACH</text>
 <text x="312" y="400" class="pin" text-anchor="end">GPIO25</text>
 <polyline class="wire" points="322,395 428,395"/>
 <text x="428" y="388" class="net" text-anchor="end">HEAT_EN</text>
 <text x="312" y="433" class="pin" text-anchor="end">GPIO26</text>
 <polyline class="wire" points="322,428 428,428"/>
 <text x="428" y="421" class="net" text-anchor="end">EXHAUST_EN</text>
+<text x="312" y="466" class="pin" text-anchor="end">GPIO19</text>
+<polyline class="wire" points="322,461 428,461"/>
+<text x="428" y="454" class="net" text-anchor="end">M2_TACH</text>
 </g>
 <g id="ENC1">
 <rect class="part" x="116" y="521" width="206" height="156"/>
@@ -163,7 +166,7 @@ text{fill:#203642;font:18px system-ui,sans-serif}
 <text x="575" y="658" class="pin" text-anchor="start">1 GND</text>
 <text x="735" y="624" class="pin" text-anchor="end">3 TACH</text>
 <polyline class="wire" points="745,619 954,619"/>
-<text x="954" y="610" class="net" text-anchor="end">FAN_TACH</text>
+<text x="954" y="610" class="net" text-anchor="end">M1_TACH</text>
 <circle class="point" cx="809" cy="619" r="4"/>
 <polyline class="wire" points="809,619 809,606"/>
 <rect class="part" x="802" y="572" width="14" height="34"/>
@@ -173,5 +176,27 @@ text{fill:#203642;font:18px system-ui,sans-serif}
 <text x="826" y="568" class="ref" text-anchor="start">R3</text>
 <text x="826" y="588" class="note" text-anchor="start">10 kΩ</text>
 </g>
-<text x="32" y="718" class="note" text-anchor="start">Power the DevKit from USB or its 5V header. Follow the exact fan and module pin markings.</text>
+<g id="M2" transform="translate(0 157)">
+<rect class="part" x="565" y="557" width="180" height="120"/>
+<text x="584" y="581" class="ref">M2 · Exhaust</text>
+<text x="584" y="602" class="note">NF-A6x15 5V · 3-pin</text>
+<polyline class="wire" points="565,619 449,619"/>
+<text x="449" y="610" class="net">M2_5V</text>
+<text x="575" y="624" class="pin">2 +5V</text>
+<polyline class="wire" points="565,653 530,653"/>
+<path class="symbol" d="M530 653V661 M519 661H541 M523 666H537 M527 671H533"/>
+<text x="575" y="658" class="pin">1 GND</text>
+<text x="735" y="624" class="pin" text-anchor="end">3 TACH</text>
+<polyline class="wire" points="745,619 954,619"/>
+<text x="954" y="610" class="net" text-anchor="end">M2_TACH</text>
+<circle class="point" cx="809" cy="619" r="4"/>
+<polyline class="wire" points="809,619 809,606"/>
+<rect class="part" x="802" y="572" width="14" height="34"/>
+<polyline class="wire" points="809,572 809,551"/>
+<polyline class="symbol" points="801,559 809,551 817,559"/>
+<text x="809" y="542" class="net" text-anchor="middle">+3V3</text>
+<text x="826" y="568" class="ref">R4</text>
+<text x="826" y="588" class="note">10 kΩ</text>
+</g>
+<text x="32" y="880" class="note" text-anchor="start">Power the DevKit from USB or its 5V header. Follow the exact fan and module pin markings.</text>
 </svg>

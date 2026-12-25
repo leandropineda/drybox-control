@@ -56,7 +56,7 @@
 <text x="297" y="648" text-anchor="end" font-family="DejaVu Sans Mono, monospace" font-size="14" font-weight="700" fill="#185a92">GPIO27</text>
 <polyline points="312,643 403,643" fill="none" stroke="#185a92" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
 <rect x="403" y="632" width="127" height="22" rx="3" fill="#ffffff" stroke="#185a92" stroke-width="1.4"/>
-<text x="466.5" y="648" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="14" font-weight="700" fill="#185a92">FAN_TACH</text>
+<text x="466.5" y="648" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="14" font-weight="700" fill="#185a92">M1_TACH</text>
 <circle cx="308" cy="690" r="4" fill="#ffffff" stroke="#185a92" stroke-width="2"/>
 <text x="297" y="695" text-anchor="end" font-family="DejaVu Sans Mono, monospace" font-size="14" font-weight="700" fill="#185a92">GPIO25</text>
 <polyline points="312,690 403,690" fill="none" stroke="#185a92" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
@@ -67,6 +67,12 @@
 <polyline points="312,737 403,737" fill="none" stroke="#185a92" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
 <rect x="403" y="726" width="127" height="22" rx="3" fill="#ffffff" stroke="#185a92" stroke-width="1.4"/>
 <text x="466.5" y="742" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="14" font-weight="700" fill="#185a92">GPIO26</text>
+<circle cx="308" cy="774" r="4" fill="#ffffff" stroke="#185a92" stroke-width="2"/>
+<text x="297" y="779" text-anchor="end" font-family="DejaVu Sans Mono, monospace" font-size="14" font-weight="700" fill="#185a92">GPIO19</text>
+<path d="M312 774H403" fill="none" stroke="#185a92" stroke-width="3"/>
+<rect x="403" y="763" width="127" height="22" rx="3" fill="#ffffff" stroke="#185a92" stroke-width="1.4"/>
+<text x="466.5" y="779" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="14" font-weight="700" fill="#185a92">M2_TACH</text>
+<text x="80" y="848" font-family="DejaVu Sans, sans-serif" font-size="15" fill="#4b6373">See sheet 1 for M2 and its R4 pull-up.</text>
 <text x="80" y="824" text-anchor="start" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="400" fill="#4b6373">Feed only one DevKit power input at a time.</text>
 <rect x="590" y="132" width="902" height="506" rx="9" fill="#ffffff" stroke="#bacbd4" stroke-width="1.4"/>
 <text x="614" y="167" text-anchor="start" font-family="DejaVu Sans, sans-serif" font-size="22" font-weight="700" fill="#182c3b">I²C bus and 5 V LCD interface</text>
@@ -164,7 +170,7 @@
 <circle cx="817" cy="803" r="4" fill="#ffffff" stroke="#364753" stroke-width="2"/>
 <text x="828" y="808" text-anchor="start" font-family="DejaVu Sans Mono, monospace" font-size="14" font-weight="700" fill="#364753">1 GND</text>
 <rect x="621" y="823" width="114" height="22" rx="3" fill="#ffffff" stroke="#185a92" stroke-width="1.4"/>
-<text x="678.0" y="839" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="14" font-weight="700" fill="#185a92">FAN_TACH</text>
+<text x="678.0" y="839" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="14" font-weight="700" fill="#185a92">M1_TACH</text>
 <polyline points="735,834 813,834" fill="none" stroke="#185a92" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
 <circle cx="817" cy="834" r="4" fill="#ffffff" stroke="#185a92" stroke-width="2"/>
 <text x="828" y="839" text-anchor="start" font-family="DejaVu Sans Mono, monospace" font-size="14" font-weight="700" fill="#185a92">3 TACH</text>

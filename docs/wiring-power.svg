@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1540 1468" width="1540" height="1468" role="img" aria-labelledby="title desc">
 <title id="title">Power, heater limit and both fans</title>
-<desc id="desc">12 V DC input and heater protection. M2, the two-wire exhaust fan, connects to Q2. M1, the 5 V circulation fan, connects to the buck supply and sends tach pulses to GPIO27 with R3 pulled up to 3.3 V. All GND labels share a return.</desc>
+<desc id="desc">12 V DC input and heater protection. Both fans use the regulated 5 V rail. Q2 switches the positive supply to M2. M1 tach goes to GPIO27 and M2 tach goes to GPIO19. All GND labels share a return.</desc>
 <rect x="0" y="0" width="1540" height="1468" rx="0" fill="#f3f7f8"/>
 <rect x="0" y="0" width="1540" height="111" rx="0" fill="#182c3b"/>
 <text x="48" y="39" text-anchor="start" font-family="DejaVu Sans Mono, monospace" font-size="17" font-weight="700" fill="#a9d6e2">FILAMENT DRYBOX   /   ESPHOME</text>
@@ -87,7 +87,7 @@
 <polyline points="1238,463 1317,463" fill="none" stroke="#364753" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
 <rect x="1317" y="452" width="136" height="22" rx="3" fill="#ffffff" stroke="#364753" stroke-width="1.4"/>
 <text x="1385.0" y="468" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="14" font-weight="700" fill="#364753">GND</text>
-<text x="814" y="530" text-anchor="start" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="400" fill="#4b6373">+5V goes to the DevKit, Noctua, LCD and level shifter on sheet 2.</text>
+<text x="814" y="530" text-anchor="start" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="400" fill="#4b6373">+5V feeds both fans, the DevKit, LCD and level shifter.</text>
 <text x="814" y="552" text-anchor="start" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="400" fill="#4b6373">Measure the output under load before plugging in the control electronics.</text>
 <rect x="48" y="595" width="1444" height="280" rx="9" fill="#ffffff" stroke="#bacbd4" stroke-width="1.4"/>
 <text x="72" y="630" text-anchor="start" font-family="DejaVu Sans, sans-serif" font-size="22" font-weight="700" fill="#182c3b">Heater branch</text>
@@ -138,57 +138,84 @@
 <text x="872" y="835" text-anchor="start" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="400" fill="#4b6373">Q1 loses its heater supply when K1 opens.</text>
 <rect x="48" y="895" width="1444" height="501" rx="9" fill="#ffffff" stroke="#bacbd4" stroke-width="1.4"/>
 <text x="72" y="930" text-anchor="start" font-family="DejaVu Sans, sans-serif" font-size="22" font-weight="700" fill="#182c3b">Fan wiring · M2 exhaust and M1 circulation</text>
-<g id="M2">
+<g id="M2" font-family="DejaVu Sans, sans-serif">
 <rect x="566" y="944" width="250" height="171" rx="9" fill="#f5f9fa" stroke="#bacbd4" stroke-width="1.4"/>
-<text x="580" y="968" text-anchor="start" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="700" fill="#182c3b">Q2 · Exhaust MOSFET</text>
-<text x="580" y="991" text-anchor="start" font-family="DejaVu Sans, sans-serif" font-size="13" font-weight="400" fill="#4b6373">Active-high, low-side module</text>
-<rect x="1100" y="960" width="292" height="140" rx="9" fill="#f5f9fa" stroke="#bacbd4" stroke-width="1.4"/>
-<text x="1114" y="984" text-anchor="start" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="700" fill="#182c3b">M2 · 12 V exhaust fan</text>
-<text x="1114" y="1084" font-family="DejaVu Sans, sans-serif" font-size="15" fill="#4b6373">Two power leads · no tach output</text>
-<rect x="83" y="997" width="140" height="22" rx="3" fill="#ffffff" stroke="#aa2924" stroke-width="1.4"/>
-<text x="153.0" y="1013" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="14" font-weight="700" fill="#aa2924">+12_FUSED</text>
-<polyline points="223,1008 298,1008" fill="none" stroke="#aa2924" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
-<rect x="298" y="997" width="64" height="22" rx="2" fill="#ffffff" stroke="#aa2924" stroke-width="1.4"/>
-<polyline points="298,1008 362,1008" fill="none" stroke="#aa2924" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
-<text x="330.0" y="991" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="700" fill="#182c3b">F2 · exhaust</text>
-<polyline points="362,1008 562,1008" fill="none" stroke="#aa2924" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
-<circle cx="566" cy="1008" r="4" fill="#ffffff" stroke="#aa2924" stroke-width="2"/>
-<text x="577" y="1013" text-anchor="start" font-family="DejaVu Sans Mono, monospace" font-size="14" font-weight="700" fill="#aa2924">VIN+</text>
-<rect x="83" y="1046" width="140" height="22" rx="3" fill="#ffffff" stroke="#364753" stroke-width="1.4"/>
-<text x="153.0" y="1062" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="14" font-weight="700" fill="#364753">GND</text>
-<polyline points="223,1057 562,1057" fill="none" stroke="#364753" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
-<circle cx="566" cy="1057" r="4" fill="#ffffff" stroke="#364753" stroke-width="2"/>
-<text x="577" y="1062" text-anchor="start" font-family="DejaVu Sans Mono, monospace" font-size="14" font-weight="700" fill="#364753">VIN−</text>
-<rect x="83" y="1088" width="140" height="22" rx="3" fill="#ffffff" stroke="#185a92" stroke-width="1.4"/>
-<text x="153.0" y="1104" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="14" font-weight="700" fill="#185a92">GPIO26</text>
-<polyline points="223,1099 562,1099" fill="none" stroke="#185a92" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
-<circle cx="566" cy="1099" r="4" fill="#ffffff" stroke="#185a92" stroke-width="2"/>
-<text x="577" y="1104" text-anchor="start" font-family="DejaVu Sans Mono, monospace" font-size="14" font-weight="700" fill="#185a92">TRIG</text>
-<circle cx="335" cy="1099" r="4.6" fill="#185a92" stroke="#185a92" stroke-width="2"/>
-<polyline points="335,1099 335,1146 373,1146" fill="none" stroke="#185a92" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
-<rect x="373" y="1139" width="56" height="14" rx="2" fill="#ffffff" stroke="#185a92" stroke-width="1.4"/>
-<polyline points="429,1146 469,1146" fill="none" stroke="#364753" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="580" y="968" font-size="17" font-weight="700" fill="#182c3b">Q2 · TPS22918</text>
+<text x="580" y="991" font-size="13" fill="#4b6373">Active-high, 5 V high-side switch</text>
+<text x="580" y="1040" font-size="13" fill="#4b6373">CT left open</text>
+<rect x="1100" y="960" width="292" height="159" rx="9" fill="#f5f9fa" stroke="#bacbd4" stroke-width="1.4"/>
+<text x="1114" y="984" font-size="17" font-weight="700" fill="#182c3b">M2 · 5 V exhaust fan</text>
+<text x="1114" y="1037" font-size="13" fill="#4b6373">NF-A6x15 5V · switched for purges</text>
+<g font-family="DejaVu Sans Mono, monospace" font-size="14" font-weight="700">
+<g stroke="#9e5400" fill="#9e5400">
+<rect x="83" y="997" width="140" height="22" rx="3" fill="#ffffff" stroke-width="1.4"/>
+<path d="M223 1008H562" fill="none" stroke-width="3"/>
+<rect x="298" y="997" width="64" height="22" rx="2" fill="none" stroke-width="1.4"/>
+<circle cx="566" cy="1008" r="4" fill="#ffffff" stroke-width="2"/>
+<rect x="910" y="997" width="121" height="22" rx="3" fill="#ffffff" stroke-width="1.4"/>
+<path d="M820 1008H910 M1031 1008H1096 M820 1032H855V1008" fill="none" stroke-width="3"/>
+<circle cx="816" cy="1008" r="4" fill="#ffffff" stroke-width="2"/>
+<circle cx="816" cy="1032" r="4" fill="#ffffff" stroke-width="2"/>
+<circle cx="855" cy="1008" r="4.6"/>
+<circle cx="1100" cy="1008" r="4" fill="#ffffff" stroke-width="2"/>
+<text x="153" y="1013" text-anchor="middle" stroke="none">+5V</text>
+<text x="577" y="1013" stroke="none">1 VIN</text>
+<text x="805" y="1013" text-anchor="end" stroke="none">6 VOUT</text>
+<text x="805" y="1037" text-anchor="end" stroke="none">5 QOD</text>
+<text x="970.5" y="1013" text-anchor="middle" stroke="none">M2_5V</text>
+<text x="1114" y="1013" stroke="none">2 VCC</text>
+</g>
+<g stroke="#364753" fill="#364753">
+<rect x="83" y="1046" width="140" height="22" rx="3" fill="#ffffff" stroke-width="1.4"/>
+<rect x="850" y="1046" width="73" height="22" rx="3" fill="#ffffff" stroke-width="1.4"/>
+<path d="M223 1057H562 M923 1057H1096" fill="none" stroke-width="3"/>
+<circle cx="566" cy="1057" r="4" fill="#ffffff" stroke-width="2"/>
+<circle cx="1100" cy="1057" r="4" fill="#ffffff" stroke-width="2"/>
+<text x="153" y="1062" text-anchor="middle" stroke="none">GND</text>
+<text x="886.5" y="1062" text-anchor="middle" stroke="none">GND</text>
+<text x="577" y="1062" stroke="none">2 GND</text>
+<text x="1114" y="1062" stroke="none">1 GND</text>
+</g>
+<g stroke="#185a92" fill="#185a92">
+<rect x="83" y="1088" width="140" height="22" rx="3" fill="#ffffff" stroke-width="1.4"/>
+<path d="M223 1099H562 M335 1099V1146H373" fill="none" stroke-width="2.5"/>
+<circle cx="566" cy="1099" r="4" fill="#ffffff" stroke-width="2"/>
+<circle cx="335" cy="1099" r="4.6"/>
+<rect x="373" y="1139" width="56" height="14" rx="2" fill="#ffffff" stroke-width="1.4"/>
+<rect x="835" y="1086" width="96" height="22" rx="3" fill="#ffffff" stroke-width="1.4"/>
+<path d="M931 1097H1096 M1001 1097V1146H1041" fill="none" stroke-width="2.5"/>
+<circle cx="1100" cy="1097" r="4" fill="#ffffff" stroke-width="2"/>
+<circle cx="1001" cy="1097" r="4.6"/>
+<text x="153" y="1104" text-anchor="middle" stroke="none">GPIO26</text>
+<text x="577" y="1104" stroke="none">3 ON</text>
+<text x="883" y="1102" text-anchor="middle" stroke="none">GPIO19</text>
+<text x="937" y="1087" stroke="none">M2_TACH</text>
+<text x="1114" y="1102" stroke="none">3 TACH</text>
+</g>
+<path d="M429 1146H469" fill="none" stroke="#364753" stroke-width="2.5"/>
 <rect x="469" y="1135" width="75" height="22" rx="3" fill="#ffffff" stroke="#364753" stroke-width="1.4"/>
-<text x="506.5" y="1151" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="14" font-weight="700" fill="#364753">GND</text>
-<text x="401" y="1132" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="13" font-weight="400" fill="#182c3b">R2 · 10 kΩ</text>
-<circle cx="816" cy="1008" r="4" fill="#ffffff" stroke="#aa2924" stroke-width="2"/>
-<text x="805" y="1013" text-anchor="end" font-family="DejaVu Sans Mono, monospace" font-size="14" font-weight="700" fill="#aa2924">OUT+</text>
-<polyline points="820,1008 1096,1008" fill="none" stroke="#aa2924" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
-<circle cx="1100" cy="1008" r="4" fill="#ffffff" stroke="#aa2924" stroke-width="2"/>
-<text x="1111" y="1013" text-anchor="start" font-family="DejaVu Sans Mono, monospace" font-size="14" font-weight="700" fill="#aa2924">+</text>
-<circle cx="816" cy="1057" r="4" fill="#ffffff" stroke="#733894" stroke-width="2"/>
-<text x="805" y="1062" text-anchor="end" font-family="DejaVu Sans Mono, monospace" font-size="14" font-weight="700" fill="#733894">OUT−</text>
-<polyline points="820,1057 1096,1057" fill="none" stroke="#733894" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
-<circle cx="1100" cy="1057" r="4" fill="#ffffff" stroke="#733894" stroke-width="2"/>
-<text x="1111" y="1062" text-anchor="start" font-family="DejaVu Sans Mono, monospace" font-size="14" font-weight="700" fill="#733894">−</text>
-<polyline points="959,1008 959,1026" fill="none" stroke="#182c3b" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
-<polyline points="950,1026 968,1026" fill="none" stroke="#182c3b" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
-<polygon points="951,1042 967,1042 959,1026" fill="#ffffff" stroke="#182c3b" stroke-width="2"/>
-<polyline points="959,1042 959,1057" fill="none" stroke="#182c3b" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
-<circle cx="959" cy="1008" r="4.6" fill="#aa2924" stroke="#aa2924" stroke-width="2"/>
-<circle cx="959" cy="1057" r="4.6" fill="#733894" stroke="#733894" stroke-width="2"/>
-<text x="977" y="1037" text-anchor="start" font-family="DejaVu Sans, sans-serif" font-size="14" font-weight="700" fill="#182c3b">D2</text>
-<text x="873" y="1135" text-anchor="start" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="400" fill="#4b6373">D2 cathode to fan + and anode to switched −.</text>
+<text x="506.5" y="1151" text-anchor="middle" fill="#364753">GND</text>
+<rect x="1041" y="1139" width="56" height="14" rx="2" fill="#ffffff" stroke="#167044" stroke-width="1.4"/>
+<path d="M1097 1146H1137" fill="none" stroke="#167044" stroke-width="2.5"/>
+<rect x="1137" y="1135" width="87" height="22" rx="3" fill="#ffffff" stroke="#167044" stroke-width="1.4"/>
+<text x="1180.5" y="1151" text-anchor="middle" fill="#167044">+3V3</text>
+</g>
+<g stroke-width="2">
+<path d="M428 1008V986 M419 986H437 M419 977H437 M428 977V960" fill="none" stroke="#182c3b"/>
+<circle cx="428" cy="1008" r="4.6" fill="#9e5400"/>
+<rect x="397" y="941" width="62" height="19" rx="3" fill="#ffffff" stroke="#364753" stroke-width="1.4"/>
+<text x="428" y="955" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="14" font-weight="700" fill="#364753">GND</text>
+<path d="M1051 1008V1026 M1042 1026H1060 M1051 1042V1057" fill="none" stroke="#182c3b"/>
+<path d="M1043 1042H1059L1051 1026Z" fill="#ffffff" stroke="#182c3b"/>
+<circle cx="1051" cy="1008" r="4.6" fill="#9e5400"/>
+<circle cx="1051" cy="1057" r="4.6" fill="#364753"/>
+</g>
+<text x="330" y="991" text-anchor="middle" font-size="15" font-weight="700" fill="#182c3b">F2 · 5 V exhaust</text>
+<text x="445" y="983" font-size="13" fill="#182c3b">C1 · 10 µF</text>
+<text x="1065" y="1038" font-size="14" font-weight="700" fill="#182c3b">D2</text>
+<text x="401" y="1132" text-anchor="middle" font-size="13" fill="#182c3b">R2 · 10 kΩ</text>
+<text x="1069" y="1132" text-anchor="middle" font-size="13" fill="#182c3b">R4 · 10 kΩ</text>
+<text x="580" y="1148" font-size="15" fill="#4b6373">D2 cathode to M2_5V and anode to GND.</text>
 </g>
 <path d="M72 1170H1468" fill="none" stroke="#bacbd4" stroke-width="1.4"/>
 <g id="M1">
@@ -216,7 +243,7 @@
 <circle cx="1100" cy="1337" r="4" fill="#ffffff" stroke-width="2"/>
 <circle cx="752" cy="1337" r="4.6" stroke-width="2"/>
 <text x="153" y="1342" text-anchor="middle" stroke="none">GPIO27</text>
-<text x="236" y="1330" stroke="none">FAN_TACH</text>
+<text x="236" y="1330" stroke="none">M1_TACH</text>
 <text x="1114" y="1342" stroke="none">3 TACH</text>
 </g>
 <rect x="801" y="1364" width="56" height="14" rx="2" fill="#ffffff" stroke="#167044" stroke-width="1.4"/>

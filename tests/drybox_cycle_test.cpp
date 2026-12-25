@@ -3,9 +3,11 @@
 #include <limits>
 #include "drybox_cycle.h"
 
-static void prepare(DryboxCycle &cycle, uint32_t now, float temperature = 40, float rpm = 1200) {
+static void prepare(DryboxCycle &cycle, uint32_t now, float temperature = 40, float rpm = 1200,
+                    float exhaust_rpm = 1400) {
   cycle.sample_temperature(temperature, now);
-  cycle.sample_fan(rpm, now);
+  cycle.sample_circulation(rpm, now);
+  cycle.sample_exhaust(exhaust_rpm, now);
   cycle.update(now);
 }
 
@@ -33,9 +35,9 @@ int main() {
     assert(bench.running() && !bench.heating() && !bench.faulted());
     assert(std::strcmp(bench.state(), "Bench cycle") == 0);
     bench.press(720000);
-    assert(!bench.running() && bench.cooling() && bench.exhaust(720000));
+    assert(!bench.running() && bench.cooling() && bench.exhaust());
     prepare(bench, 750000);
-    assert(!bench.cooling() && !bench.exhaust(750000));
+    assert(!bench.cooling() && !bench.exhaust());
   }
   {
     DryboxCycle cycle(true);
@@ -46,18 +48,20 @@ int main() {
     cycle.press(1);
     assert(!cycle.faulted() && !cycle.running());
     cycle.press(1);
-    prepare(cycle, 2);
+    prepare(cycle, 5000);
+    assert(cycle.exhaust() && !cycle.heating());
+    prepare(cycle, 5001);
     assert(cycle.heating());
-    prepare(cycle, 3, 45.0);
+    prepare(cycle, 5002, 45.0);
     assert(!cycle.heating());
-    prepare(cycle, 4, 44.5);
+    prepare(cycle, 5003, 44.5);
     assert(!cycle.heating());
-    prepare(cycle, 5, 43.9);
+    prepare(cycle, 5004, 43.9);
     assert(cycle.heating());
-    prepare(cycle, 6, 43.9, 0);
+    prepare(cycle, 5005, 43.9, 0);
     assert(cycle.faulted() && !cycle.heating() && !cycle.running());
-    prepare(cycle, 7);
-    cycle.press(7);
+    prepare(cycle, 5006);
+    cycle.press(5006);
     assert(!cycle.faulted() && !cycle.running() && !cycle.heating());
   }
   {
@@ -65,10 +69,11 @@ int main() {
     prepare(cycle, 0);
     select_start(cycle);
     cycle.press(0);
-    cycle.update(0);
+    prepare(cycle, 5000);
     assert(cycle.heating());
-    cycle.sample_fan(1200, 5000);
-    cycle.update(5000);
+    cycle.sample_circulation(1200, 10000);
+    cycle.sample_exhaust(1400, 10000);
+    cycle.update(10000);
     assert(cycle.faulted() && !cycle.heating());
     assert(std::strcmp(cycle.fault_message(), "Sensor fault") == 0);
   }
@@ -77,11 +82,12 @@ int main() {
     prepare(cycle, 0);
     select_start(cycle);
     cycle.press(0);
-    cycle.update(0);
-    cycle.sample_temperature(40, 5000);
-    cycle.update(5000);
+    prepare(cycle, 5000);
+    cycle.sample_temperature(40, 10000);
+    cycle.sample_exhaust(1400, 10000);
+    cycle.update(10000);
     assert(cycle.faulted() && !cycle.heating());
-    assert(std::strcmp(cycle.fault_message(), "Fan RPM fault") == 0);
+    assert(std::strcmp(cycle.fault_message(), "Circulation RPM") == 0);
   }
   {
     DryboxCycle cycle(true);
@@ -111,11 +117,16 @@ int main() {
     select_start(cycle);
     cycle.press(0);
     sample_through(cycle, 0, 298, 40);
-    assert(!cycle.exhaust(299999));
-    assert(cycle.exhaust(300000));
-    assert(cycle.exhaust(319999));
-    assert(!cycle.exhaust(320000));
-    sample_through(cycle, 300, 600, 40);
+    prepare(cycle, 299999, 40, 1200, 0);
+    assert(!cycle.exhaust() && cycle.heating());
+    prepare(cycle, 300000, 40, 1200, 0);
+    assert(cycle.exhaust());
+    sample_through(cycle, 302, 318, 40);
+    prepare(cycle, 319999);
+    assert(cycle.exhaust());
+    prepare(cycle, 320000);
+    assert(!cycle.exhaust());
+    sample_through(cycle, 322, 606, 40);
     assert(cycle.faulted() && !cycle.heating());
     assert(std::strcmp(cycle.fault_message(), "No temp rise") == 0);
   }
@@ -126,9 +137,63 @@ int main() {
     cycle.press(0);
     sample_through(cycle, 0, 298, 40);
     prepare(cycle, 300000, 47);
-    assert(cycle.exhaust(300000) && !cycle.heating());
+    assert(cycle.exhaust() && !cycle.heating());
     prepare(cycle, 302000, 60);
     assert(cycle.faulted() && !cycle.heating());
+  }
+  {
+    DryboxCycle cycle(true);
+    prepare(cycle, 0);
+    select_start(cycle);
+    cycle.press(0);
+    prepare(cycle, 500, 40, 1200, 1400);
+    prepare(cycle, 5000, 40, 1200, 0);
+    assert(cycle.faulted() && !cycle.heating() && !cycle.running());
+    assert(std::strcmp(cycle.fault_message(), "Exhaust fan RPM") == 0);
+    prepare(cycle, 35000, 40, 1200, 0);
+    cycle.press(35000);
+    assert(!cycle.faulted() && !cycle.running());
+    cycle.press(35000);
+    prepare(cycle, 40000, 40, 1200, 0);
+    assert(cycle.faulted() && !cycle.heating());
+  }
+  {
+    DryboxCycle cycle(true);
+    prepare(cycle, 0);
+    select_start(cycle);
+    cycle.press(0);
+    // A delayed update that misses the initial purge cannot skip exhaust proof.
+    cycle.sample_circulation(1200, 30000);
+    cycle.sample_temperature(40, 30000);
+    cycle.update(30000);
+    assert(cycle.faulted() && !cycle.heating());
+    assert(std::strcmp(cycle.fault_message(), "Exhaust fan RPM") == 0);
+  }
+  {
+    DryboxCycle cycle(true);
+    prepare(cycle, 0);
+    select_start(cycle);
+    cycle.press(0);
+    sample_through(cycle, 0, 300, 40);
+    prepare(cycle, 305000);
+    assert(cycle.exhaust() && cycle.heating());
+    prepare(cycle, 306000, 40, 1200, 0);
+    assert(cycle.faulted() && !cycle.heating() && !cycle.running());
+    assert(cycle.exhaust() && cycle.cooling());
+    assert(std::strcmp(cycle.fault_message(), "Exhaust fan RPM") == 0);
+  }
+  {
+    DryboxCycle cycle;
+    prepare(cycle, 0);
+    select_start(cycle);
+    cycle.press(0);
+    sample_through(cycle, 0, 20, 40);
+    cycle.press(21000);
+    assert(cycle.cooling() && cycle.exhaust());
+    prepare(cycle, 22000);
+    cycle.update(27000);
+    assert(cycle.faulted() && !cycle.heating());
+    assert(std::strcmp(cycle.fault_message(), "Exhaust fan RPM") == 0);
   }
   {
     DryboxCycle cycle(true);
@@ -152,15 +217,17 @@ int main() {
     prepare(cycle, start);
     select_start(cycle);
     cycle.press(start);
-    cycle.update(700);
+    prepare(cycle, 700);
+    assert(cycle.exhaust() && !cycle.heating());
+    prepare(cycle, 4500);
     assert(cycle.heating() && !cycle.faulted());
-    cycle.stop_for_update(701);
+    cycle.stop_for_update(4501);
     assert(!cycle.heating() && !cycle.running());
-    prepare(cycle, 31000);
-    cycle.press(31000);
+    prepare(cycle, 35000);
+    cycle.press(35000);
     assert(!cycle.running());
     cycle.update_failed();
-    cycle.press(31001);
+    cycle.press(35001);
     assert(cycle.running());
   }
 }
