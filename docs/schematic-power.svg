@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 667" width="1080" height="667" role="img" aria-labelledby="title description">
 <title id="title">Drybox schematic · power and protection</title>
-<desc id="description">The 12 V input feeds three branches. The heater uses K1 normally open contacts and the Q1 low-side module. F2 protects the exhaust branch. F3 protects the buck and the K1 relay coil. The normally closed thermal cutoff is in series with that coil. D1 and D2 have cathodes at the positive ends of the coil and exhaust fan.</desc>
+<desc id="description">The 12 V input feeds three branches. The heater uses K1 normally open contacts and the Q1 low-side module. F2 protects M2, the exhaust fan. F3 protects the buck and the K1 relay coil. The normally closed thermal cutoff is in series with that coil. D1 and D2 have cathodes at the positive ends of the coil and exhaust fan. The buck supplies 5 V to M1, the continuously powered circulation fan.</desc>
 <style>
 .wire,.symbol,.mechanical{fill:none;stroke:#1a4855;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
 .symbol{stroke:#243643}.mechanical{stroke:#657a82;stroke-width:1.5;stroke-dasharray:5 4}
@@ -176,10 +176,22 @@ text{fill:#203642;font:18px system-ui,sans-serif}
 <text x="962" y="381" class="note" text-anchor="middle">12 V to 5 V buck</text>
 <text x="930" y="445" class="pin" text-anchor="middle">OUT+</text>
 <text x="994" y="445" class="pin" text-anchor="middle">GND</text>
-<polyline class="wire" points="930,457 930,510 894,510 894,481"/>
-<polyline class="symbol" points="886,489 894,481 902,489"/>
-<text x="894" y="472" class="net" text-anchor="middle">+5V</text>
 <polyline class="wire" points="994,457 994,599"/>
 <circle class="point" cx="994" cy="599" r="4"/>
+<g id="M1">
+<polyline class="wire" points="930,457 930,511"/>
+<polyline class="wire" points="930,491 894,491 894,476"/>
+<polyline class="symbol" points="886,484 894,476 902,484"/>
+<circle class="point" cx="930" cy="491" r="4"/>
+<text x="894" y="467" class="net" text-anchor="middle">+5V</text>
+<circle class="part" cx="930" cy="532" r="21"/>
+<text x="930" y="538" class="pin" text-anchor="middle">M</text>
+<polyline class="wire" points="909,532 803,532"/>
+<text x="803" y="524" class="net" text-anchor="start">FAN_TACH</text>
+<polyline class="wire" points="930,553 930,599"/>
+<circle class="point" cx="930" cy="599" r="4"/>
+<text x="803" y="556" class="ref" text-anchor="start">M1</text>
+<text x="803" y="578" class="note" text-anchor="start">5 V circulation</text>
+</g>
 <text x="32" y="644" class="note" text-anchor="start">Q1 and Q2 show the functional switching paths of the modules. All GND symbols share a common return.</text>
 </svg>

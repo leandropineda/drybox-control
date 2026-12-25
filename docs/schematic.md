@@ -4,6 +4,16 @@ Use the [wiring guide](wiring.md) for module terminal markings, ground distribut
 
 ## Both fans
 
+```mermaid
+flowchart LR
+    Buck["Regulated 5 V"] --- M1["M1 · Circulation fan"]
+    M1 -. tach .-> GPIO27["ESP32 GPIO27"]
+    Fuse["Fused 12 V"] --- M2["M2 · Exhaust fan"]
+    M2 --- Q2["Q2 switches return"]
+```
+
+Both motors are on the [power schematic](#power-and-heater-protection). Follow the 5 V output of U2 at the lower right to find M1. The [ESP32 sheet](#esp32-and-peripherals) shows M1's three pins and tach pull-up.
+
 | Fan | Original Arduino Nano | ESP32 fork |
 | --- | --- | --- |
 | **M1 · Circulation** at the heater | D10 varies fan speed through a MOSFET. | The **3-pin NF-A6x15 5V** runs at full speed from the regulated 5 V rail whenever the box has power. Its tach output goes to GPIO27. The controller requires valid RPM before enabling heat. [ESP32 sheet](#esp32-and-peripherals) |
@@ -13,7 +23,7 @@ The Nano uses its pins as control signals. The MOSFETs switch the fan current fr
 
 ## Power and heater protection
 
-![Electrical schematic of the 12 V distribution, heater, thermal limit, exhaust, and buck converter](schematic-power.svg)
+![Power schematic showing the heater, thermal limit, M2 exhaust fan at center, and M1 circulation fan at lower right](schematic-power.svg)
 
 [Open full-size power schematic](schematic-power.svg)
 
@@ -39,4 +49,4 @@ flowchart TD
     Coil -. closes .-> Contact
 ```
 
-Solid lines show the main heater and relay-coil current paths. The dotted arrow shows the mechanical link inside K1. The power schematic above includes the diode, exhaust, and buck connections.
+Solid lines show the main heater and relay-coil current paths. The dotted arrow shows the mechanical link inside K1. Both fans and the buck are shown on the power schematic above.

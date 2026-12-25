@@ -4,7 +4,7 @@ See the [electrical schematic](schematic.md) for the circuit symbols, supply rai
 
 The diagrams describe the 12 V brick and HW-64 build. Repeated net names are electrical connections across sections and sheets. A filled dot is a junction. The relay contact and coil marked K1 belong to the same relay.
 
-M2, the switched 12 V exhaust fan, is on sheet 1. M1, the always-powered 5 V circulation fan at the heater, is on sheet 2.
+Both fans appear together in the [fan overview and power schematic](schematic.md#both-fans). For point-to-point wiring, use sheet 1 below for M2, the switched 12 V exhaust fan, and sheet 2 for M1, the 5 V circulation fan at the heater.
 
 ## Sheet 1 · Power and independent heater limit
 
