@@ -3,7 +3,7 @@
 An ESP32 controller for Werner Riemann's heated and ventilated filament drybox. This version uses a 12 V PTC heater, a 5 V circulation fan with RPM feedback, and a separate 12 V exhaust fan. The original Arduino Nano sketch is in the repository root. Its build instructions are in the [upstream README](https://github.com/werner-rh/drybox-control/blob/5b30de962ea5db1f7ae26eb56a1da5e9c876f51b/README.md).
 
 - [Materials and quantities](docs/BOM.md)
-- [Electrical schematic](docs/schematic.md)
+- [Electrical schematic and fan comparison](docs/schematic.md)
 - [Wiring diagrams, pin map, and heater protection](docs/wiring.md)
 - [ESPHome configuration](esphome/filament-drybox.yaml)
 

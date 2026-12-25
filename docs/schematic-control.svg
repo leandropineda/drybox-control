@@ -149,19 +149,19 @@ text{fill:#203642;font:18px system-ui,sans-serif}
 </g>
 <g id="M1">
 <rect class="part" x="565" y="557" width="180" height="120"/>
-<text x="584" y="587" class="ref" text-anchor="start">M1 · 5 V Noctua</text>
+<text x="584" y="581" class="ref" text-anchor="start">M1 · Circulation</text>
+<text x="584" y="602" class="note" text-anchor="start">NF-A6x15 5V · 3-pin</text>
 <polyline class="wire" points="565,619 530,619 530,607"/>
 <polyline class="symbol" points="522,615 530,607 538,615"/>
 <text x="530" y="598" class="net" text-anchor="middle">+5V</text>
-<text x="575" y="624" class="pin" text-anchor="start">+5V</text>
+<text x="575" y="624" class="pin" text-anchor="start">2 +5V</text>
 <polyline class="wire" points="565,653 530,653"/>
 <polyline class="symbol" points="530,653 530,661"/>
 <polyline class="symbol" points="519,661 541,661"/>
 <polyline class="symbol" points="523,666 537,666"/>
 <polyline class="symbol" points="527,671 533,671"/>
-<text x="575" y="658" class="pin" text-anchor="start">GND</text>
-<text x="735" y="624" class="pin" text-anchor="end">TACH</text>
-<text x="735" y="658" class="pin" text-anchor="end">PWM</text>
+<text x="575" y="658" class="pin" text-anchor="start">1 GND</text>
+<text x="735" y="624" class="pin" text-anchor="end">3 TACH</text>
 <polyline class="wire" points="745,619 954,619"/>
 <text x="954" y="610" class="net" text-anchor="end">FAN_TACH</text>
 <circle class="point" cx="809" cy="619" r="4"/>
@@ -172,10 +172,6 @@ text{fill:#203642;font:18px system-ui,sans-serif}
 <text x="809" y="542" class="net" text-anchor="middle">+3V3</text>
 <text x="826" y="568" class="ref" text-anchor="start">R3</text>
 <text x="826" y="588" class="note" text-anchor="start">10 kΩ</text>
-<polyline class="wire" points="745,653 773,653"/>
-<polyline class="symbol" points="773,650 779,656"/>
-<polyline class="symbol" points="773,656 779,650"/>
-<text x="788" y="658" class="note" text-anchor="start">open on 4-pin fan</text>
 </g>
 <text x="32" y="718" class="note" text-anchor="start">Power the DevKit from USB or its 5V header. Follow the exact fan and module pin markings.</text>
 </svg>

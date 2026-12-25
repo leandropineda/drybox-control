@@ -4,6 +4,8 @@ See the [electrical schematic](schematic.md) for the circuit symbols, supply rai
 
 The diagrams describe the 12 V brick and HW-64 build. Repeated net names are electrical connections across sections and sheets. A filled dot is a junction. The relay contact and coil marked K1 belong to the same relay.
 
+M2, the switched 12 V exhaust fan, is on sheet 1. M1, the always-powered 5 V circulation fan at the heater, is on sheet 2.
+
 ## Sheet 1 · Power and independent heater limit
 
 ![Power and independent heater limit wiring](wiring-power.svg)
@@ -39,11 +41,11 @@ Mount the fuse holders outside the heated chamber. Keep the 12 V high-current wi
 | GPIO21 SDA, GPIO22 SCL | 3.3 V side of the I²C bus. Connect U3 SHT31 here, along with U4's LV channels. Power U3 and U4 LV from 3.3 V. |
 | U4 HV SDA and SCL | LCD1 SDA and SCL. The LCD and U4 HV use 5 V with shared ground. If the backpack is verified to use 3.3 V logic, use a compatible direct bus connection. |
 | GPIO32, GPIO33, GPIO23 | HW-040 CLK, DT, and push switch respectively. Connect its supply to 3.3 V and its ground to GND. |
-| GPIO27 | Noctua tach output with R3 pull-up to 3.3 V. The firmware expects two pulses per revolution. Connect M1 directly to regulated 5 V and GND. Leave the PWM input open on a compatible 4-pin Noctua to run it at full speed. |
+| GPIO27 | M1 tach output with R3 pull-up to 3.3 V. The firmware expects two pulses per revolution. On the 3-pin NF-A6x15 5V, connect pin 1 to GND, pin 2 to the regulated 5 V rail, and pin 3 to the tach input. |
 | GPIO25 | Heater MOSFET Q1 TRIG. R1 pulls this input to GND in hardware when the GPIO is high impedance. |
 | GPIO26 | Exhaust MOSFET Q2 TRIG. R2 pulls this input to GND in hardware when the GPIO is high impedance. |
 
-Use the fan's connector pinout for its exact model. Confirm stable RPM while the fan is mounted and check the airflow direction. RPM indicates that the rotor is turning. The independent heater limit also protects against hazards such as a blocked air path.
+Use the fan's connector pinout for its exact model. If using the compatible 5 V four-pin PWM variant, leave its PWM wire open for full speed. Confirm stable RPM while the fan is mounted and check the airflow direction. RPM indicates that the rotor is turning. The independent heater limit also protects against hazards such as a blocked air path.
 
 ## Commissioning the heater
 
@@ -58,5 +60,6 @@ Use the fan's connector pinout for its exact model. Confirm stable RPM while the
 - [Independent temperature limit and contactor](https://www.watlow.com/-/media/documents/user-manuals/series-c-users-manual-rev-f.ashx#page=11)
 - [Thermal cutoff ratings and installation](https://www.sensience.com/wp-content/uploads/2022/12/Microtemp_Catalog.pdf)
 - [Noctua tachometer and PWM wiring](https://www.noctua.at/en/support/faqs/microcontroller-guide-pwm-setup-and-rpm-monitoring)
+- [Noctua NF-A6x15 5V pinout](https://www.noctua.at/en/products/nf-a6x15-5v/specifications)
 - [ESP32 DevKitC headers and power inputs](https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32/esp32-devkitc/user_guide.html)
 - [DC blade fuse ratings and time-current curves](https://www.littelfuse.com/assetdocs/littelfuse-datasheet-287-atof?assetguid=43DCDCE8-8CA2-426F-8998-7E566F048D40)

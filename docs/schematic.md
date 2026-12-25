@@ -2,6 +2,15 @@
 
 Use the [wiring guide](wiring.md) for module terminal markings, ground distribution, and commissioning. The [bill of materials](BOM.md) uses the same reference designators.
 
+## Both fans
+
+| Fan | Original Arduino Nano | ESP32 fork |
+| --- | --- | --- |
+| **M1 · Circulation** at the heater | D10 varies fan speed through a MOSFET. | The **3-pin NF-A6x15 5V** runs at full speed from the regulated 5 V rail whenever the box has power. Its tach output goes to GPIO27. The controller requires valid RPM before enabling heat. [ESP32 sheet](#esp32-and-peripherals) |
+| **M2 · Exhaust** at the vent | D9 runs the air exchange fan through a MOSFET at a configured PWM duty. | GPIO26 switches the **two-wire 12 V fan** on and off through Q2. It runs for 20 seconds every five minutes during drying and for 30 seconds after a completed or stopped cycle. [Power sheet](#power-and-heater-protection) |
+
+The Nano uses its pins as control signals. The MOSFETs switch the fan current from the supply. The fork powers M1 continuously so its tach signal remains available before heating and after the heater stops. Pin 3 on the NF-A6x15 5V reports RPM. The separate PWM speed input belongs to the four-pin PWM variant. [Original Nano outputs](https://github.com/werner-rh/drybox-control/blob/5b30de962ea5db1f7ae26eb56a1da5e9c876f51b/DryBoxControl.ino#L32-L38) · [Noctua pinout](https://www.noctua.at/en/products/nf-a6x15-5v/specifications)
+
 ## Power and heater protection
 
 ![Electrical schematic of the 12 V distribution, heater, thermal limit, exhaust, and buck converter](schematic-power.svg)

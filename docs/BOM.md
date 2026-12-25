@@ -15,7 +15,7 @@ The references match the [wiring diagrams](wiring.md). This build uses one 12 V 
 | ENC1 | 1 | HW-040 rotary encoder with push switch | Reuse at 3.3 V. |
 | Q1, Q2 | 2 | Active-high DC low-side MOSFET modules | Reuse the 400 W dual-MOSFET modules if each is a 3.3 V-compatible single-channel switch. Q1 must handle heater cold-start current. Q2 must handle exhaust-fan startup. |
 | R1–R3 | 3 | 10 kΩ resistors, ¼ W | R1 and R2 are input pull-downs for the two MOSFET switches. R3 pulls the Noctua tach line up to 3.3 V. |
-| M1 | 1 | 5 V Noctua 60 mm fan with tachometer | Reuse one with a two-pulse-per-revolution tach output. Mount on the cool side of the heater. |
+| M1 | 1 | Noctua NF-A6x15 5V, 3-pin | One 60 × 60 × 15 mm circulation fan with a two-pulse-per-revolution tach output. Mount on the cool side of the heater. |
 | M2 | 1 | 12 V two-wire brushless fan | Reuse one as the exhaust fan. Verify startup and check its temperature rating. |
 | H1 | 1 | 12 V, 50 W electrically insulated ceramic PTC heater | Reuse after verifying mount, clearances, airflow, and current. The advertised element surface is around 230 °C. |
 | K1 | 1 | Normally open DC power relay with 12 V coil | Form A automotive relay with a matching socket or insulated terminals. Contacts rated for the actual 12 V DC heater load and cold-start current. The schematic shows ISO terminals 30, 87, 85 and 86. |
