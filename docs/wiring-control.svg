@@ -1,0 +1,217 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1540 1178" width="1540" height="1178" role="img" aria-labelledby="title desc">
+<title id="title">ESP32 and peripherals</title>
+<desc id="desc">3.3 V GPIO and I²C   •   5 V electronics rail</desc>
+<rect x="0" y="0" width="1540" height="1178" rx="0" fill="#f3f7f8"/>
+<rect x="0" y="0" width="1540" height="111" rx="0" fill="#182c3b"/>
+<text x="48" y="39" text-anchor="start" font-family="DejaVu Sans Mono, monospace" font-size="17" font-weight="700" fill="#a9d6e2">FILAMENT DRYBOX   /   ESPHOME</text>
+<text x="46" y="85" text-anchor="start" font-family="DejaVu Sans, sans-serif" font-size="39" font-weight="700" fill="#ffffff">ESP32 and peripherals</text>
+<text x="1490" y="48" text-anchor="end" font-family="DejaVu Sans Mono, monospace" font-size="18" font-weight="700" fill="#a9d6e2">02 / 02</text>
+<text x="1490" y="83" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="400" fill="#ffffff">3.3 V GPIO and I²C   •   5 V electronics rail</text>
+<rect x="48" y="132" width="521" height="733" rx="9" fill="#ffffff" stroke="#bacbd4" stroke-width="1.4"/>
+<text x="72" y="167" text-anchor="start" font-family="DejaVu Sans, sans-serif" font-size="22" font-weight="700" fill="#182c3b">Controller</text>
+<rect x="81" y="193" width="227" height="595" rx="9" fill="#f5f9fa" stroke="#bacbd4" stroke-width="1.4"/>
+<text x="95" y="217" text-anchor="start" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="700" fill="#182c3b">U1 · ESP32-WROOM</text>
+<text x="95" y="240" text-anchor="start" font-family="DejaVu Sans, sans-serif" font-size="13" font-weight="400" fill="#4b6373">Classic ESP32 DevKit</text>
+<circle cx="308" cy="267" r="4" fill="#ffffff" stroke="#9e5400" stroke-width="2"/>
+<text x="297" y="272" text-anchor="end" font-family="DejaVu Sans Mono, monospace" font-size="14" font-weight="700" fill="#9e5400">5V</text>
+<polyline points="312,267 403,267" fill="none" stroke="#9e5400" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="403" y="256" width="127" height="22" rx="3" fill="#ffffff" stroke="#9e5400" stroke-width="1.4"/>
+<text x="466.5" y="272" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="14" font-weight="700" fill="#9e5400">+5V</text>
+<circle cx="308" cy="314" r="4" fill="#ffffff" stroke="#364753" stroke-width="2"/>
+<text x="297" y="319" text-anchor="end" font-family="DejaVu Sans Mono, monospace" font-size="14" font-weight="700" fill="#364753">GND</text>
+<polyline points="312,314 403,314" fill="none" stroke="#364753" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="403" y="303" width="127" height="22" rx="3" fill="#ffffff" stroke="#364753" stroke-width="1.4"/>
+<text x="466.5" y="319" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="14" font-weight="700" fill="#364753">GND</text>
+<circle cx="308" cy="361" r="4" fill="#ffffff" stroke="#167044" stroke-width="2"/>
+<text x="297" y="366" text-anchor="end" font-family="DejaVu Sans Mono, monospace" font-size="14" font-weight="700" fill="#167044">3V3</text>
+<polyline points="312,361 403,361" fill="none" stroke="#167044" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="403" y="350" width="127" height="22" rx="3" fill="#ffffff" stroke="#167044" stroke-width="1.4"/>
+<text x="466.5" y="366" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="14" font-weight="700" fill="#167044">+3V3</text>
+<circle cx="308" cy="408" r="4" fill="#ffffff" stroke="#185a92" stroke-width="2"/>
+<text x="297" y="413" text-anchor="end" font-family="DejaVu Sans Mono, monospace" font-size="14" font-weight="700" fill="#185a92">GPIO21</text>
+<polyline points="312,408 403,408" fill="none" stroke="#185a92" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="403" y="397" width="127" height="22" rx="3" fill="#ffffff" stroke="#185a92" stroke-width="1.4"/>
+<text x="466.5" y="413" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="14" font-weight="700" fill="#185a92">SDA_3V3</text>
+<circle cx="308" cy="455" r="4" fill="#ffffff" stroke="#185a92" stroke-width="2"/>
+<text x="297" y="460" text-anchor="end" font-family="DejaVu Sans Mono, monospace" font-size="14" font-weight="700" fill="#185a92">GPIO22</text>
+<polyline points="312,455 403,455" fill="none" stroke="#185a92" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="403" y="444" width="127" height="22" rx="3" fill="#ffffff" stroke="#185a92" stroke-width="1.4"/>
+<text x="466.5" y="460" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="14" font-weight="700" fill="#185a92">SCL_3V3</text>
+<circle cx="308" cy="502" r="4" fill="#ffffff" stroke="#185a92" stroke-width="2"/>
+<text x="297" y="507" text-anchor="end" font-family="DejaVu Sans Mono, monospace" font-size="14" font-weight="700" fill="#185a92">GPIO32</text>
+<polyline points="312,502 403,502" fill="none" stroke="#185a92" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="403" y="491" width="127" height="22" rx="3" fill="#ffffff" stroke="#185a92" stroke-width="1.4"/>
+<text x="466.5" y="507" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="14" font-weight="700" fill="#185a92">ENC_CLK</text>
+<circle cx="308" cy="549" r="4" fill="#ffffff" stroke="#185a92" stroke-width="2"/>
+<text x="297" y="554" text-anchor="end" font-family="DejaVu Sans Mono, monospace" font-size="14" font-weight="700" fill="#185a92">GPIO33</text>
+<polyline points="312,549 403,549" fill="none" stroke="#185a92" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="403" y="538" width="127" height="22" rx="3" fill="#ffffff" stroke="#185a92" stroke-width="1.4"/>
+<text x="466.5" y="554" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="14" font-weight="700" fill="#185a92">ENC_DT</text>
+<circle cx="308" cy="596" r="4" fill="#ffffff" stroke="#185a92" stroke-width="2"/>
+<text x="297" y="601" text-anchor="end" font-family="DejaVu Sans Mono, monospace" font-size="14" font-weight="700" fill="#185a92">GPIO23</text>
+<polyline points="312,596 403,596" fill="none" stroke="#185a92" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="403" y="585" width="127" height="22" rx="3" fill="#ffffff" stroke="#185a92" stroke-width="1.4"/>
+<text x="466.5" y="601" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="14" font-weight="700" fill="#185a92">ENC_SW</text>
+<circle cx="308" cy="643" r="4" fill="#ffffff" stroke="#185a92" stroke-width="2"/>
+<text x="297" y="648" text-anchor="end" font-family="DejaVu Sans Mono, monospace" font-size="14" font-weight="700" fill="#185a92">GPIO27</text>
+<polyline points="312,643 403,643" fill="none" stroke="#185a92" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="403" y="632" width="127" height="22" rx="3" fill="#ffffff" stroke="#185a92" stroke-width="1.4"/>
+<text x="466.5" y="648" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="14" font-weight="700" fill="#185a92">FAN_TACH</text>
+<circle cx="308" cy="690" r="4" fill="#ffffff" stroke="#185a92" stroke-width="2"/>
+<text x="297" y="695" text-anchor="end" font-family="DejaVu Sans Mono, monospace" font-size="14" font-weight="700" fill="#185a92">GPIO25</text>
+<polyline points="312,690 403,690" fill="none" stroke="#185a92" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="403" y="679" width="127" height="22" rx="3" fill="#ffffff" stroke="#185a92" stroke-width="1.4"/>
+<text x="466.5" y="695" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="14" font-weight="700" fill="#185a92">GPIO25</text>
+<circle cx="308" cy="737" r="4" fill="#ffffff" stroke="#185a92" stroke-width="2"/>
+<text x="297" y="742" text-anchor="end" font-family="DejaVu Sans Mono, monospace" font-size="14" font-weight="700" fill="#185a92">GPIO26</text>
+<polyline points="312,737 403,737" fill="none" stroke="#185a92" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="403" y="726" width="127" height="22" rx="3" fill="#ffffff" stroke="#185a92" stroke-width="1.4"/>
+<text x="466.5" y="742" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="14" font-weight="700" fill="#185a92">GPIO26</text>
+<text x="80" y="824" text-anchor="start" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="400" fill="#4b6373">Feed only one DevKit power input at a time.</text>
+<rect x="590" y="132" width="902" height="506" rx="9" fill="#ffffff" stroke="#bacbd4" stroke-width="1.4"/>
+<text x="614" y="167" text-anchor="start" font-family="DejaVu Sans, sans-serif" font-size="22" font-weight="700" fill="#182c3b">I²C bus and 5 V LCD interface</text>
+<rect x="1183" y="182" width="256" height="155" rx="9" fill="#f5f9fa" stroke="#bacbd4" stroke-width="1.4"/>
+<text x="1197" y="206" text-anchor="start" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="700" fill="#182c3b">U3 · SHT31-D</text>
+<text x="1197" y="229" text-anchor="start" font-family="DejaVu Sans, sans-serif" font-size="13" font-weight="400" fill="#4b6373">At spool height · 0x44</text>
+<rect x="980" y="232" width="117" height="22" rx="3" fill="#ffffff" stroke="#167044" stroke-width="1.4"/>
+<text x="1038.5" y="248" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="14" font-weight="700" fill="#167044">+3V3</text>
+<polyline points="1097,243 1179,243" fill="none" stroke="#167044" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="1183" cy="243" r="4" fill="#ffffff" stroke="#167044" stroke-width="2"/>
+<text x="1194" y="248" text-anchor="start" font-family="DejaVu Sans Mono, monospace" font-size="14" font-weight="700" fill="#167044">VCC</text>
+<rect x="980" y="257" width="117" height="22" rx="3" fill="#ffffff" stroke="#364753" stroke-width="1.4"/>
+<text x="1038.5" y="273" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="14" font-weight="700" fill="#364753">GND</text>
+<polyline points="1097,268 1179,268" fill="none" stroke="#364753" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="1183" cy="268" r="4" fill="#ffffff" stroke="#364753" stroke-width="2"/>
+<text x="1194" y="273" text-anchor="start" font-family="DejaVu Sans Mono, monospace" font-size="14" font-weight="700" fill="#364753">GND</text>
+<rect x="980" y="282" width="117" height="22" rx="3" fill="#ffffff" stroke="#185a92" stroke-width="1.4"/>
+<text x="1038.5" y="298" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="14" font-weight="700" fill="#185a92">SDA_3V3</text>
+<polyline points="1097,293 1179,293" fill="none" stroke="#185a92" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="1183" cy="293" r="4" fill="#ffffff" stroke="#185a92" stroke-width="2"/>
+<text x="1194" y="298" text-anchor="start" font-family="DejaVu Sans Mono, monospace" font-size="14" font-weight="700" fill="#185a92">SDA</text>
+<rect x="980" y="307" width="117" height="22" rx="3" fill="#ffffff" stroke="#185a92" stroke-width="1.4"/>
+<text x="1038.5" y="323" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="14" font-weight="700" fill="#185a92">SCL_3V3</text>
+<polyline points="1097,318 1179,318" fill="none" stroke="#185a92" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="1183" cy="318" r="4" fill="#ffffff" stroke="#185a92" stroke-width="2"/>
+<text x="1194" y="323" text-anchor="start" font-family="DejaVu Sans Mono, monospace" font-size="14" font-weight="700" fill="#185a92">SCL</text>
+<text x="622" y="220" text-anchor="start" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="700" fill="#182c3b">SHT31 and the ESP32 share</text>
+<text x="622" y="246" text-anchor="start" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="700" fill="#182c3b">the low-voltage bus.</text>
+<text x="622" y="280" text-anchor="start" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="400" fill="#4b6373">Keep SDA and SCL short and</text>
+<text x="622" y="303" text-anchor="start" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="400" fill="#4b6373">away from heater wiring.</text>
+<rect x="847" y="355" width="242" height="221" rx="9" fill="#f5f9fa" stroke="#bacbd4" stroke-width="1.4"/>
+<text x="861" y="379" text-anchor="start" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="700" fill="#182c3b">U4 · BSS138 shifter</text>
+<text x="861" y="402" text-anchor="start" font-family="DejaVu Sans, sans-serif" font-size="13" font-weight="400" fill="#4b6373">Bidirectional I²C</text>
+<rect x="1201" y="355" width="238" height="221" rx="9" fill="#f5f9fa" stroke="#bacbd4" stroke-width="1.4"/>
+<text x="1215" y="379" text-anchor="start" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="700" fill="#182c3b">LCD1 · 16 × 2</text>
+<text x="1215" y="402" text-anchor="start" font-family="DejaVu Sans, sans-serif" font-size="13" font-weight="400" fill="#4b6373">PCF8574 backpack · 0x27</text>
+<rect x="622" y="409" width="122" height="22" rx="3" fill="#ffffff" stroke="#167044" stroke-width="1.4"/>
+<text x="683.0" y="425" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="14" font-weight="700" fill="#167044">+3V3</text>
+<polyline points="744,420 843,420" fill="none" stroke="#167044" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="847" cy="420" r="4" fill="#ffffff" stroke="#167044" stroke-width="2"/>
+<text x="858" y="425" text-anchor="start" font-family="DejaVu Sans Mono, monospace" font-size="14" font-weight="700" fill="#167044">LV</text>
+<rect x="622" y="449" width="122" height="22" rx="3" fill="#ffffff" stroke="#364753" stroke-width="1.4"/>
+<text x="683.0" y="465" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="14" font-weight="700" fill="#364753">GND</text>
+<polyline points="744,460 843,460" fill="none" stroke="#364753" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="847" cy="460" r="4" fill="#ffffff" stroke="#364753" stroke-width="2"/>
+<text x="858" y="465" text-anchor="start" font-family="DejaVu Sans Mono, monospace" font-size="14" font-weight="700" fill="#364753">GND</text>
+<rect x="622" y="489" width="122" height="22" rx="3" fill="#ffffff" stroke="#185a92" stroke-width="1.4"/>
+<text x="683.0" y="505" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="14" font-weight="700" fill="#185a92">SDA_3V3</text>
+<polyline points="744,500 843,500" fill="none" stroke="#185a92" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="847" cy="500" r="4" fill="#ffffff" stroke="#185a92" stroke-width="2"/>
+<text x="858" y="505" text-anchor="start" font-family="DejaVu Sans Mono, monospace" font-size="14" font-weight="700" fill="#185a92">LV1</text>
+<rect x="622" y="529" width="122" height="22" rx="3" fill="#ffffff" stroke="#185a92" stroke-width="1.4"/>
+<text x="683.0" y="545" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="14" font-weight="700" fill="#185a92">SCL_3V3</text>
+<polyline points="744,540 843,540" fill="none" stroke="#185a92" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="847" cy="540" r="4" fill="#ffffff" stroke="#185a92" stroke-width="2"/>
+<text x="858" y="545" text-anchor="start" font-family="DejaVu Sans Mono, monospace" font-size="14" font-weight="700" fill="#185a92">LV2</text>
+<circle cx="1089" cy="420" r="4" fill="#ffffff" stroke="#9e5400" stroke-width="2"/>
+<text x="1078" y="425" text-anchor="end" font-family="DejaVu Sans Mono, monospace" font-size="14" font-weight="700" fill="#9e5400">HV</text>
+<polyline points="1093,420 1197,420" fill="none" stroke="#9e5400" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="1201" cy="420" r="4" fill="#ffffff" stroke="#9e5400" stroke-width="2"/>
+<text x="1212" y="425" text-anchor="start" font-family="DejaVu Sans Mono, monospace" font-size="14" font-weight="700" fill="#9e5400">VCC</text>
+<circle cx="1089" cy="460" r="4" fill="#ffffff" stroke="#364753" stroke-width="2"/>
+<text x="1078" y="465" text-anchor="end" font-family="DejaVu Sans Mono, monospace" font-size="14" font-weight="700" fill="#364753">GND</text>
+<polyline points="1093,460 1197,460" fill="none" stroke="#364753" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="1201" cy="460" r="4" fill="#ffffff" stroke="#364753" stroke-width="2"/>
+<text x="1212" y="465" text-anchor="start" font-family="DejaVu Sans Mono, monospace" font-size="14" font-weight="700" fill="#364753">GND</text>
+<circle cx="1089" cy="500" r="4" fill="#ffffff" stroke="#185a92" stroke-width="2"/>
+<text x="1078" y="505" text-anchor="end" font-family="DejaVu Sans Mono, monospace" font-size="14" font-weight="700" fill="#185a92">HV1</text>
+<polyline points="1093,500 1197,500" fill="none" stroke="#185a92" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="1201" cy="500" r="4" fill="#ffffff" stroke="#185a92" stroke-width="2"/>
+<text x="1212" y="505" text-anchor="start" font-family="DejaVu Sans Mono, monospace" font-size="14" font-weight="700" fill="#185a92">SDA</text>
+<circle cx="1089" cy="540" r="4" fill="#ffffff" stroke="#185a92" stroke-width="2"/>
+<text x="1078" y="545" text-anchor="end" font-family="DejaVu Sans Mono, monospace" font-size="14" font-weight="700" fill="#185a92">HV2</text>
+<polyline points="1093,540 1197,540" fill="none" stroke="#185a92" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="1201" cy="540" r="4" fill="#ffffff" stroke="#185a92" stroke-width="2"/>
+<text x="1212" y="545" text-anchor="start" font-family="DejaVu Sans Mono, monospace" font-size="14" font-weight="700" fill="#185a92">SCL</text>
+<rect x="1109" y="375" width="72" height="22" rx="3" fill="#ffffff" stroke="#9e5400" stroke-width="1.4"/>
+<text x="1145.0" y="391" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="14" font-weight="700" fill="#9e5400">+5V</text>
+<polyline points="1145,399 1145,420" fill="none" stroke="#9e5400" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="1145" cy="420" r="4.6" fill="#9e5400" stroke="#9e5400" stroke-width="2"/>
+<text x="622" y="607" text-anchor="start" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="400" fill="#4b6373">The level shifter links the two signal voltages. Grounds stay common.</text>
+<rect x="590" y="657" width="438" height="318" rx="9" fill="#ffffff" stroke="#bacbd4" stroke-width="1.4"/>
+<text x="614" y="692" text-anchor="start" font-family="DejaVu Sans, sans-serif" font-size="22" font-weight="700" fill="#182c3b">Circulation fan</text>
+<rect x="817" y="710" width="182" height="159" rx="9" fill="#f5f9fa" stroke="#bacbd4" stroke-width="1.4"/>
+<text x="831" y="734" text-anchor="start" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="700" fill="#182c3b">M1 · 5 V Noctua</text>
+<text x="831" y="757" text-anchor="start" font-family="DejaVu Sans, sans-serif" font-size="13" font-weight="400" fill="#4b6373">Run continuously</text>
+<rect x="621" y="761" width="114" height="22" rx="3" fill="#ffffff" stroke="#9e5400" stroke-width="1.4"/>
+<text x="678.0" y="777" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="14" font-weight="700" fill="#9e5400">+5V</text>
+<polyline points="735,772 813,772" fill="none" stroke="#9e5400" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="817" cy="772" r="4" fill="#ffffff" stroke="#9e5400" stroke-width="2"/>
+<text x="828" y="777" text-anchor="start" font-family="DejaVu Sans Mono, monospace" font-size="14" font-weight="700" fill="#9e5400">VCC</text>
+<rect x="621" y="792" width="114" height="22" rx="3" fill="#ffffff" stroke="#364753" stroke-width="1.4"/>
+<text x="678.0" y="808" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="14" font-weight="700" fill="#364753">GND</text>
+<polyline points="735,803 813,803" fill="none" stroke="#364753" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="817" cy="803" r="4" fill="#ffffff" stroke="#364753" stroke-width="2"/>
+<text x="828" y="808" text-anchor="start" font-family="DejaVu Sans Mono, monospace" font-size="14" font-weight="700" fill="#364753">GND</text>
+<rect x="621" y="823" width="114" height="22" rx="3" fill="#ffffff" stroke="#185a92" stroke-width="1.4"/>
+<text x="678.0" y="839" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="14" font-weight="700" fill="#185a92">FAN_TACH</text>
+<polyline points="735,834 813,834" fill="none" stroke="#185a92" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="817" cy="834" r="4" fill="#ffffff" stroke="#185a92" stroke-width="2"/>
+<text x="828" y="839" text-anchor="start" font-family="DejaVu Sans Mono, monospace" font-size="14" font-weight="700" fill="#185a92">TACH</text>
+<circle cx="775" cy="834" r="4.6" fill="#185a92" stroke="#185a92" stroke-width="2"/>
+<polyline points="775,834 775,893 807,893" fill="none" stroke="#185a92" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="807" y="886" width="54" height="14" rx="2" fill="#ffffff" stroke="#167044" stroke-width="1.4"/>
+<polyline points="861,893 901,893" fill="none" stroke="#167044" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="901" y="882" width="87" height="22" rx="3" fill="#ffffff" stroke="#167044" stroke-width="1.4"/>
+<text x="944.5" y="898" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="14" font-weight="700" fill="#167044">+3V3</text>
+<text x="834" y="880" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="13" font-weight="400" fill="#182c3b">R3 · 10 kΩ</text>
+<text x="622" y="923" text-anchor="start" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="400" fill="#4b6373">4-pin fan: leave PWM open for full speed.</text>
+<text x="622" y="949" text-anchor="start" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="400" fill="#4b6373">Use the model pinout, including tach.</text>
+<rect x="1052" y="657" width="440" height="318" rx="9" fill="#ffffff" stroke="#bacbd4" stroke-width="1.4"/>
+<text x="1076" y="692" text-anchor="start" font-family="DejaVu Sans, sans-serif" font-size="22" font-weight="700" fill="#182c3b">Rotary encoder</text>
+<rect x="1284" y="710" width="172" height="215" rx="9" fill="#f5f9fa" stroke="#bacbd4" stroke-width="1.4"/>
+<text x="1298" y="734" text-anchor="start" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="700" fill="#182c3b">ENC1 · HW-040</text>
+<rect x="1081" y="751" width="116" height="22" rx="3" fill="#ffffff" stroke="#167044" stroke-width="1.4"/>
+<text x="1139.0" y="767" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="14" font-weight="700" fill="#167044">+3V3</text>
+<polyline points="1197,762 1280,762" fill="none" stroke="#167044" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="1284" cy="762" r="4" fill="#ffffff" stroke="#167044" stroke-width="2"/>
+<text x="1295" y="767" text-anchor="start" font-family="DejaVu Sans Mono, monospace" font-size="14" font-weight="700" fill="#167044">+</text>
+<rect x="1081" y="784" width="116" height="22" rx="3" fill="#ffffff" stroke="#364753" stroke-width="1.4"/>
+<text x="1139.0" y="800" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="14" font-weight="700" fill="#364753">GND</text>
+<polyline points="1197,795 1280,795" fill="none" stroke="#364753" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="1284" cy="795" r="4" fill="#ffffff" stroke="#364753" stroke-width="2"/>
+<text x="1295" y="800" text-anchor="start" font-family="DejaVu Sans Mono, monospace" font-size="14" font-weight="700" fill="#364753">GND</text>
+<rect x="1081" y="817" width="116" height="22" rx="3" fill="#ffffff" stroke="#185a92" stroke-width="1.4"/>
+<text x="1139.0" y="833" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="14" font-weight="700" fill="#185a92">ENC_CLK</text>
+<polyline points="1197,828 1280,828" fill="none" stroke="#185a92" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="1284" cy="828" r="4" fill="#ffffff" stroke="#185a92" stroke-width="2"/>
+<text x="1295" y="833" text-anchor="start" font-family="DejaVu Sans Mono, monospace" font-size="14" font-weight="700" fill="#185a92">CLK</text>
+<rect x="1081" y="850" width="116" height="22" rx="3" fill="#ffffff" stroke="#185a92" stroke-width="1.4"/>
+<text x="1139.0" y="866" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="14" font-weight="700" fill="#185a92">ENC_DT</text>
+<polyline points="1197,861 1280,861" fill="none" stroke="#185a92" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="1284" cy="861" r="4" fill="#ffffff" stroke="#185a92" stroke-width="2"/>
+<text x="1295" y="866" text-anchor="start" font-family="DejaVu Sans Mono, monospace" font-size="14" font-weight="700" fill="#185a92">DT</text>
+<rect x="1081" y="883" width="116" height="22" rx="3" fill="#ffffff" stroke="#185a92" stroke-width="1.4"/>
+<text x="1139.0" y="899" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="14" font-weight="700" fill="#185a92">ENC_SW</text>
+<polyline points="1197,894 1280,894" fill="none" stroke="#185a92" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="1284" cy="894" r="4" fill="#ffffff" stroke="#185a92" stroke-width="2"/>
+<text x="1295" y="899" text-anchor="start" font-family="DejaVu Sans Mono, monospace" font-size="14" font-weight="700" fill="#185a92">SW</text>
+<text x="1081" y="949" text-anchor="start" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="400" fill="#4b6373">Power the encoder pull-ups from 3.3 V.</text>
+<rect x="48" y="996" width="1444" height="113" rx="9" fill="#ffffff" stroke="#bacbd4" stroke-width="1.4"/>
+<text x="72" y="1031" text-anchor="start" font-family="DejaVu Sans, sans-serif" font-size="22" font-weight="700" fill="#182c3b">Connections to the power sheet</text>
+<text x="81" y="1061" text-anchor="start" font-family="DejaVu Sans Mono, monospace" font-size="16" font-weight="700" fill="#185a92">GPIO25 → Q1 TRIG</text>
+<text x="331" y="1061" text-anchor="start" font-family="DejaVu Sans Mono, monospace" font-size="16" font-weight="700" fill="#185a92">GPIO26 → Q2 TRIG</text>
+<text x="593" y="1061" text-anchor="start" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="400" fill="#4b6373">R1 and R2 are on sheet 1, between each trigger and GND.</text>
+<text x="82" y="1086" text-anchor="start" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="400" fill="#4b6373">Use a common signal ground. Route heater and fan power returns directly to the supply distribution point.</text>
+<text x="48" y="1143" text-anchor="start" font-family="DejaVu Sans Mono, monospace" font-size="14" font-weight="700" fill="#4b6373">FILLED DOT = JUNCTION    •    IDENTICAL NET LABELS = THE SAME ELECTRICAL CONNECTION</text>
+</svg>

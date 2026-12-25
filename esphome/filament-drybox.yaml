@@ -1,0 +1,244 @@
+substitutions:
+  # Keep false for the initial USB bench build.
+  heater_enabled: "false"
+
+esphome:
+  name: filament-drybox
+  friendly_name: Filament Drybox
+  min_version: 2026.12.1
+  includes:
+    - drybox_cycle.h
+  on_boot:
+    priority: 600
+    then:
+      - lambda: |-
+          drybox.restore_settings(id(saved_target), id(saved_duration));
+          drybox.configure_heater(${heater_enabled});
+
+esp32:
+  variant: ESP32
+  framework:
+    type: esp-idf
+
+logger:
+
+api:
+  encryption:
+    key: !secret api_encryption_key
+  reboot_timeout: 0s
+
+ota:
+  - platform: esphome
+    encryption: {}
+    on_begin:
+      then:
+        - lambda: drybox.stop_for_update(millis());
+        - switch.turn_off: heater
+    on_error:
+      then:
+        - lambda: drybox.update_failed();
+
+wifi:
+  ssid: !secret wifi_ssid
+  password: !secret wifi_password
+  post_connect_roaming: false
+  reboot_timeout: 0s
+
+i2c:
+  sda: GPIO21
+  scl: GPIO22
+  frequency: 50kHz
+  timeout: 2ms
+
+globals:
+  - id: saved_target
+    type: int
+    restore_value: true
+    initial_value: '45'
+  - id: saved_duration
+    type: int
+    restore_value: true
+    initial_value: '360'
+
+switch:
+  - platform: gpio
+    id: heater
+    pin: GPIO25
+    internal: true
+    restore_mode: ALWAYS_OFF
+  - platform: gpio
+    id: exhaust
+    pin: GPIO26
+    internal: true
+    restore_mode: ALWAYS_OFF
+
+script:
+  - id: update_outputs
+    then:
+      - lambda: |-
+          const uint32_t now = millis();
+          drybox.update(now);
+          if (id(heater).state != drybox.heating())
+            id(heater).control(drybox.heating());
+          if (id(exhaust).state != drybox.exhaust(now))
+            id(exhaust).control(drybox.exhaust(now));
+
+interval:
+  - interval: 100ms
+    then:
+      - script.execute: update_outputs
+
+sensor:
+  - platform: sht3xd
+    address: 0x44
+    update_interval: 2s
+    temperature:
+      id: chamber_temperature
+      name: Chamber Temperature
+      filters:
+        - timeout: 5s
+      on_value:
+        then:
+          - lambda: drybox.sample_temperature(x, millis());
+          - script.execute: update_outputs
+    humidity:
+      id: chamber_humidity
+      name: Chamber Humidity
+      filters:
+        - timeout: 5s
+
+  # A two-pulse-per-revolution tachometer on the always-powered 5 V Noctua.
+  - platform: pulse_counter
+    id: circulation_rpm
+    name: Circulation Fan Speed
+    pin:
+      number: GPIO27
+      mode: INPUT_PULLUP
+    count_mode:
+      rising_edge: DISABLE
+      falling_edge: INCREMENT
+    update_interval: 1s
+    unit_of_measurement: rpm
+    accuracy_decimals: 0
+    filters:
+      - multiply: 0.5
+    on_value:
+      then:
+        - lambda: drybox.sample_fan(x, millis());
+        - script.execute: update_outputs
+
+  - platform: rotary_encoder
+    id: knob
+    internal: true
+    pin_a:
+      number: GPIO32
+      mode: INPUT_PULLUP
+    pin_b:
+      number: GPIO33
+      mode: INPUT_PULLUP
+    on_clockwise:
+      - lambda: drybox.turn(1);
+    on_anticlockwise:
+      - lambda: drybox.turn(-1);
+
+  - platform: template
+    name: Target Temperature
+    unit_of_measurement: "°C"
+    device_class: temperature
+    accuracy_decimals: 0
+    update_interval: 2s
+    lambda: return drybox.target();
+
+  - platform: template
+    name: Cycle Duration
+    unit_of_measurement: min
+    device_class: duration
+    accuracy_decimals: 0
+    update_interval: 2s
+    lambda: return drybox.duration_minutes();
+
+  - platform: template
+    name: Time Remaining
+    unit_of_measurement: s
+    device_class: duration
+    accuracy_decimals: 0
+    update_interval: 2s
+    lambda: return drybox.seconds_remaining(millis());
+
+binary_sensor:
+  - platform: gpio
+    id: knob_press
+    internal: true
+    pin:
+      number: GPIO23
+      mode: INPUT_PULLUP
+      inverted: true
+    filters:
+      - delayed_on_off: 30ms
+    on_press:
+      then:
+        - lambda: |-
+            const bool was_editing = drybox.editing();
+            drybox.press(millis());
+            if (was_editing && !drybox.editing()) {
+              id(saved_target) = drybox.target();
+              id(saved_duration) = drybox.duration_minutes();
+            }
+        - script.execute: update_outputs
+
+  - platform: template
+    name: Heater Command
+    lambda: return id(heater).state;
+
+  - platform: template
+    name: Exhaust Fan Command
+    lambda: return id(exhaust).state;
+
+text_sensor:
+  - platform: template
+    name: Cycle State
+    update_interval: 2s
+    lambda: return {drybox.state()};
+
+  - platform: template
+    name: Dryer Fault
+    update_interval: 2s
+    lambda: return {drybox.fault_message()};
+
+display:
+  - platform: lcd_pcf8574
+    dimensions: 16x2
+    address: 0x27
+    update_interval: 500ms
+    lambda: |-
+      const auto &dryer = drybox;
+      const float temperature = id(chamber_temperature).state;
+      const float humidity = id(chamber_humidity).state;
+      if (std::isfinite(temperature) && std::isfinite(humidity)) {
+        it.printf(0, 0, "%5.1fC %3.0f%%", temperature, humidity);
+      } else {
+        it.print(0, 0, "Waiting for SHT");
+      }
+
+      if (dryer.faulted()) {
+        it.print(0, 1, dryer.fault_message());
+      } else if (dryer.running()) {
+        const unsigned long minutes = (dryer.seconds_remaining(millis()) + 59) / 60;
+        const char *phase = dryer.heating() ? "Heating" : (dryer.heater_enabled() ? "Drying" : "Bench");
+        it.printf(0, 1, "%s %lu:%02lu", phase, minutes / 60, minutes % 60);
+      } else if (dryer.cooling()) {
+        it.print(0, 1, "Cooling");
+      } else {
+        const char marker = dryer.editing() ? '*' : '>';
+        switch (dryer.menu()) {
+          case DryboxCycle::Menu::Temperature:
+            it.printf(0, 1, "%c Temp %dC", marker, dryer.target());
+            break;
+          case DryboxCycle::Menu::Duration:
+            it.printf(0, 1, "%c Time %d:%02d", marker, dryer.duration_minutes() / 60, dryer.duration_minutes() % 60);
+            break;
+          case DryboxCycle::Menu::Start:
+            it.print(0, 1, dryer.heater_enabled() ? "> Start drying" : "> Start bench");
+            break;
+        }
+      }
