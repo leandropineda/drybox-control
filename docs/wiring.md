@@ -4,13 +4,15 @@ See the [electrical schematic](schematic.md) for the circuit symbols, supply rai
 
 The diagrams describe the 12 V brick and HW-64 build. Repeated net names are electrical connections across sections and sheets. A filled dot is a junction. The relay contact and coil marked K1 belong to the same relay.
 
-Both fans appear together in the [fan overview and power schematic](schematic.md#both-fans). For point-to-point wiring, use sheet 1 below for M2, the switched 12 V exhaust fan, and sheet 2 for M1, the 5 V circulation fan at the heater.
+Sheet 1 shows both fans together. The fan section includes the M1 tach connection to GPIO27. R3 is the same 10 kΩ pull-up shown on sheet 2.
 
 ## Sheet 1 · Power and independent heater limit
 
-![Power and independent heater limit wiring](wiring-power.svg)
+![Power and independent heater limit wiring with M2 exhaust and M1 circulation fans together](wiring-power.svg)
 
-[Open full-size power diagram](wiring-power.svg)
+[Open full-size wiring diagram with both fans](wiring-power.svg)
+
+M2 uses the two-wire 12 V exhaust fan's power leads. It has no tach output. Home Assistant reports the Q2 on/off command for M2 and measured RPM for M1. The heater interlock uses M1's RPM.
 
 The normally closed temperature limit TCO1 carries only K1 coil current. If TCO1 opens, K1 releases and its normally open contact removes 12 V from Q1 and the heater. Q1 independently switches the heater's low side during normal operation. K1 stays energized while the drybox is powered and the temperature limit is closed.
 

@@ -1,10 +1,10 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1540 1248" width="1540" height="1248" role="img" aria-labelledby="title desc">
-<title id="title">Power and heater limit</title>
-<desc id="desc">12 V DC input   •   all GND labels share a return</desc>
-<rect x="0" y="0" width="1540" height="1248" rx="0" fill="#f3f7f8"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1540 1468" width="1540" height="1468" role="img" aria-labelledby="title desc">
+<title id="title">Power, heater limit and both fans</title>
+<desc id="desc">12 V DC input and heater protection. M2, the two-wire exhaust fan, connects to Q2. M1, the 5 V circulation fan, connects to the buck supply and sends tach pulses to GPIO27 with R3 pulled up to 3.3 V. All GND labels share a return.</desc>
+<rect x="0" y="0" width="1540" height="1468" rx="0" fill="#f3f7f8"/>
 <rect x="0" y="0" width="1540" height="111" rx="0" fill="#182c3b"/>
 <text x="48" y="39" text-anchor="start" font-family="DejaVu Sans Mono, monospace" font-size="17" font-weight="700" fill="#a9d6e2">FILAMENT DRYBOX   /   ESPHOME</text>
-<text x="46" y="85" text-anchor="start" font-family="DejaVu Sans, sans-serif" font-size="39" font-weight="700" fill="#ffffff">Power and heater limit</text>
+<text x="46" y="85" text-anchor="start" font-family="DejaVu Sans, sans-serif" font-size="39" font-weight="700" fill="#ffffff">Power, heater limit and both fans</text>
 <text x="1490" y="48" text-anchor="end" font-family="DejaVu Sans Mono, monospace" font-size="18" font-weight="700" fill="#a9d6e2">01 / 02</text>
 <text x="1490" y="83" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="400" fill="#ffffff">12 V DC input   •   all GND labels share a return</text>
 <rect x="48" y="132" width="1444" height="142" rx="9" fill="#ffffff" stroke="#bacbd4" stroke-width="1.4"/>
@@ -136,13 +136,15 @@
 <circle cx="1100" cy="760" r="4" fill="#ffffff" stroke="#733894" stroke-width="2"/>
 <text x="1111" y="765" text-anchor="start" font-family="DejaVu Sans Mono, monospace" font-size="14" font-weight="700" fill="#733894">−</text>
 <text x="872" y="835" text-anchor="start" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="400" fill="#4b6373">Q1 loses its heater supply when K1 opens.</text>
-<rect x="48" y="895" width="1444" height="281" rx="9" fill="#ffffff" stroke="#bacbd4" stroke-width="1.4"/>
-<text x="72" y="930" text-anchor="start" font-family="DejaVu Sans, sans-serif" font-size="22" font-weight="700" fill="#182c3b">Exhaust branch</text>
+<rect x="48" y="895" width="1444" height="501" rx="9" fill="#ffffff" stroke="#bacbd4" stroke-width="1.4"/>
+<text x="72" y="930" text-anchor="start" font-family="DejaVu Sans, sans-serif" font-size="22" font-weight="700" fill="#182c3b">Fan wiring · M2 exhaust and M1 circulation</text>
+<g id="M2">
 <rect x="566" y="944" width="250" height="171" rx="9" fill="#f5f9fa" stroke="#bacbd4" stroke-width="1.4"/>
 <text x="580" y="968" text-anchor="start" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="700" fill="#182c3b">Q2 · Exhaust MOSFET</text>
 <text x="580" y="991" text-anchor="start" font-family="DejaVu Sans, sans-serif" font-size="13" font-weight="400" fill="#4b6373">Active-high, low-side module</text>
 <rect x="1100" y="960" width="292" height="140" rx="9" fill="#f5f9fa" stroke="#bacbd4" stroke-width="1.4"/>
 <text x="1114" y="984" text-anchor="start" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="700" fill="#182c3b">M2 · 12 V exhaust fan</text>
+<text x="1114" y="1084" font-family="DejaVu Sans, sans-serif" font-size="15" fill="#4b6373">Two power leads · no tach output</text>
 <rect x="83" y="997" width="140" height="22" rx="3" fill="#ffffff" stroke="#aa2924" stroke-width="1.4"/>
 <text x="153.0" y="1013" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="14" font-weight="700" fill="#aa2924">+12_FUSED</text>
 <polyline points="223,1008 298,1008" fill="none" stroke="#aa2924" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
@@ -187,5 +189,43 @@
 <circle cx="959" cy="1057" r="4.6" fill="#733894" stroke="#733894" stroke-width="2"/>
 <text x="977" y="1037" text-anchor="start" font-family="DejaVu Sans, sans-serif" font-size="14" font-weight="700" fill="#182c3b">D2</text>
 <text x="873" y="1135" text-anchor="start" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="400" fill="#4b6373">D2 cathode to fan + and anode to switched −.</text>
-<text x="48" y="1210" text-anchor="start" font-family="DejaVu Sans Mono, monospace" font-size="14" font-weight="700" fill="#4b6373">FILLED DOT = JUNCTION    •    IDENTICAL NET LABELS = THE SAME ELECTRICAL CONNECTION</text>
+</g>
+<path d="M72 1170H1468" fill="none" stroke="#bacbd4" stroke-width="1.4"/>
+<g id="M1">
+<rect x="1100" y="1200" width="292" height="165" rx="9" fill="#f5f9fa" stroke="#bacbd4" stroke-width="1.4"/>
+<text x="1114" y="1225" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="700" fill="#182c3b">M1 · 5 V circulation fan</text>
+<text x="1114" y="1246" font-family="DejaVu Sans, sans-serif" font-size="13" fill="#4b6373">NF-A6x15 5V · runs continuously</text>
+<g font-family="DejaVu Sans Mono, monospace" font-size="14" font-weight="700">
+<g stroke="#9e5400" fill="#9e5400">
+<rect x="83" y="1246" width="140" height="22" rx="3" fill="#ffffff" stroke-width="1.4"/>
+<path d="M223 1257H1096" fill="none" stroke-width="3"/>
+<circle cx="1100" cy="1257" r="4" fill="#ffffff" stroke-width="2"/>
+<text x="153" y="1262" text-anchor="middle" stroke="none">+5V</text>
+<text x="1114" y="1262" stroke="none">2 VCC</text>
+</g>
+<g stroke="#364753" fill="#364753">
+<rect x="83" y="1286" width="140" height="22" rx="3" fill="#ffffff" stroke-width="1.4"/>
+<path d="M223 1297H1096" fill="none" stroke-width="3"/>
+<circle cx="1100" cy="1297" r="4" fill="#ffffff" stroke-width="2"/>
+<text x="153" y="1302" text-anchor="middle" stroke="none">GND</text>
+<text x="1114" y="1302" stroke="none">1 GND</text>
+</g>
+<g stroke="#185a92" fill="#185a92">
+<rect x="83" y="1326" width="140" height="22" rx="3" fill="#ffffff" stroke-width="1.4"/>
+<path d="M223 1337H1096 M752 1337V1371H801" fill="none" stroke-width="2.5"/>
+<circle cx="1100" cy="1337" r="4" fill="#ffffff" stroke-width="2"/>
+<circle cx="752" cy="1337" r="4.6" stroke-width="2"/>
+<text x="153" y="1342" text-anchor="middle" stroke="none">GPIO27</text>
+<text x="236" y="1330" stroke="none">FAN_TACH</text>
+<text x="1114" y="1342" stroke="none">3 TACH</text>
+</g>
+<rect x="801" y="1364" width="56" height="14" rx="2" fill="#ffffff" stroke="#167044" stroke-width="1.4"/>
+<path d="M857 1371H902" fill="none" stroke="#167044" stroke-width="2.5"/>
+<rect x="902" y="1360" width="87" height="22" rx="3" fill="#ffffff" stroke="#167044" stroke-width="1.4"/>
+<text x="945.5" y="1376" text-anchor="middle" fill="#167044">+3V3</text>
+</g>
+<text x="236" y="1250" font-family="DejaVu Sans, sans-serif" font-size="15" fill="#4b6373">Regulated output from U2</text>
+<text x="829" y="1358" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="13" fill="#182c3b">R3 · 10 kΩ</text>
+</g>
+<text x="48" y="1430" text-anchor="start" font-family="DejaVu Sans Mono, monospace" font-size="14" font-weight="700" fill="#4b6373">FILLED DOT = JUNCTION    •    IDENTICAL NET LABELS = THE SAME ELECTRICAL CONNECTION</text>
 </svg>
