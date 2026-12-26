@@ -1,18 +1,18 @@
 # Wiring and schematics
 
-The two sheets use the terminal names printed on each module. A filled dot marks a junction. Matching net labels connect across sheets. K1's coil and contact symbols refer to the same relay.
+The two sheets use the terminal names printed on each module. A filled dot marks a junction. Matching net labels connect across sheets. Each coil and contact marked with the same K number belongs to one relay.
 
 ## Sheet 1 · Power and fans
 
-![Power wiring for the heater MOSFET, cutoff relay, 5 V exhaust switch and both fan tach inputs](wiring-power.svg)
+![Power wiring for the heater MOSFET, cutoff relay, exhaust MOSFET and relay, and both fan tach inputs](wiring-power.svg)
 
 [Open the full-size power and fan sheet](wiring-power.svg)
 
 - **Q1 switches the heater return.** K1's normally open contact is in series with the heater's 12 V feed. TCO1 carries only K1 coil current. If TCO1 opens, K1 drops out even if Q1 is stuck on. Identify COM, NO and both coil terminals from the selected relay's datasheet. [XY-MOS markings](https://make.epfl.ch/storage/media/1426/Module_D4184.pdf)
-- **U4 switches the exhaust fan's positive feed.** Set the Pololu 2810 slide to OFF. Connect `ON` to GPIO26, `VIN` to fused fan power and `VOUT` to M2 pin 2. Connect U4 GND and M2 pin 1 to common GND. [Pololu 2810 wiring](https://www.pololu.com/product/2810)
+- **Q2 drives K2 to switch the exhaust fan.** Connect GPIO26 to Q2 TRIG. Q2 runs from `CTRL_12V` and switches the K2 coil. Connect D2 across the coil with its cathode at coil positive. Connect K2 COM to `FANS_5V` and K2 NO to M2 pin 2. Connect M2 pin 1 directly to common GND so its tach has a ground reference. For a two-pole relay, use one pole and leave the other unconnected. [Omron G5V-2-H1 terminal layout](https://omronfs.omron.com/en_US/ecb/products/pdf/en-g5v_2.pdf#page=3)
 - **F2 protects both 5 V fan feeds.** Connect M1 pin 2 directly to the fused fan supply so circulation runs whenever 5 V is available. M1 pin 3 goes to GPIO27 and M2 pin 3 goes to GPIO19. Each tach has a separate 10 kΩ pull-up to 3.3 V. [Noctua pinout](https://www.noctua.at/en/products/nf-a6x15-5v/specifications)
 
-Put the recessed XT30 contacts on the 12 V supply lead and verify polarity at J1 with a meter. Fit F1 close to the inlet and keep the fuses outside the heated chamber. Use a common ground distribution point for heater and fan returns. Route the heater current through appropriately rated wire and terminals. Confirm active-high triggering of Q1 at 3.3 V and verify that Q1 and U4 stay off at reset. Set the buck to 5.0 V before plugging in either fan.
+Put the recessed XT30 contacts on the 12 V supply lead and verify polarity at J1 with a meter. Fit F1 close to the inlet and keep the fuses outside the heated chamber. Use a common ground distribution point for heater and fan returns. Route the heater current through appropriately rated wire and terminals. Confirm active-high triggering of Q1 and Q2 at 3.3 V and verify that both stay off at reset. Set the buck to 5.0 V before plugging in either fan.
 
 ## Sheet 2 · ESP32 and peripherals
 

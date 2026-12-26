@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 954" width="1200" height="954" role="img" aria-labelledby="title description">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1080" width="1200" height="1080" role="img" aria-labelledby="title description">
 <title id="title">Drybox power and fan wiring</title>
-<desc id="description">The fused 12 V input supplies the heater and the control branch. K1 opens the heater feed if TCO1 trips. Both fans share a downstream 5 V fuse. U4 switches the exhaust fan positive feed. Each fan tach has a separate 3.3 V pull-up.</desc>
+<desc id="description">The fused 12 V input supplies the heater and the control branch. K1 opens the heater feed if TCO1 trips. Both fans share a downstream 5 V fuse. Q2 drives the K2 coil. The K2 contact switches the exhaust fan positive feed. Each fan tach has a separate 3.3 V pull-up.</desc>
 <style>
 text{fill:#203642;font:18px system-ui,sans-serif}
 .heading{font-size:28px;font-weight:700}.ref{font-weight:700}
@@ -12,7 +12,7 @@ text{fill:#203642;font:18px system-ui,sans-serif}
 .terminal{fill:#fff;stroke:#243643;stroke-width:1.9}.junction{fill:#1a4855}
 .divider{stroke:#c4d5dc;stroke-width:1.5}
 </style>
-<rect width="1200" height="954" fill="#fff"/>
+<rect width="1200" height="1080" fill="#fff"/>
 <text x="32" y="42" class="heading" text-anchor="start">Drybox wiring · power and both fans</text>
 <text x="1168" y="41" class="note" text-anchor="end">Sheet 1 of 2</text>
 <polyline class="divider" points="32,61 1168,61"/>
@@ -120,69 +120,96 @@ text{fill:#203642;font:18px system-ui,sans-serif}
 <text x="927" y="520" class="pin" text-anchor="start">−</text>
 <polyline class="divider" points="32,615 1168,615"/>
 <text x="32" y="644" class="ref" text-anchor="start">Fans · 5 V power and separate RPM signals</text>
-<g id="M1">
-<rect class="part" x="280" y="672" width="178" height="134"/>
-<text x="293" y="699" class="ref">M1 · Circulation</text>
-<text x="291" y="723" class="pin">2 +5V</text>
-<text x="291" y="757" class="pin">1 GND</text>
-<text x="447" y="785" class="pin" text-anchor="end">3 TACH</text>
-<polyline class="wire" points="54,718 280,718"/>
-<text x="54" y="709" class="net">FANS_5V</text>
-<polyline class="wire" points="280,752 228,752"/>
-<polyline class="symbol" points="228,752 228,759"/>
-<polyline class="symbol" points="217,759 239,759"/>
-<polyline class="symbol" points="221,764 235,764"/>
-<polyline class="symbol" points="225,769 231,769"/>
-<polyline class="wire" points="458,780 563,780"/>
-<text x="563" y="771" class="net" text-anchor="end">M1_TACH</text>
-<circle class="junction" cx="481" cy="780" r="4"/>
-<polyline class="wire" points="481,780 481,835 503,835"/>
-<rect class="part" x="503" y="828" width="40" height="14"/>
-<text x="523" y="823" class="ref" text-anchor="middle">R3</text>
-<polyline class="wire" points="543,835 600,835"/>
-<text x="600" y="827" class="net" text-anchor="end">+3V3</text>
-</g>
-<g id="U4">
-<rect class="part" x="680" y="672" width="176" height="139"/>
-<text x="694" y="699" class="ref">U4 · Load switch</text>
-<text x="691" y="723" class="pin">VIN</text>
-<text x="845" y="723" class="pin" text-anchor="end">VOUT</text>
-<text x="691" y="751" class="pin">ON</text>
-<text x="691" y="777" class="note">Slide set to OFF</text>
-<text x="768" y="802" class="pin" text-anchor="middle">GND</text>
-<polyline class="wire" points="553,718 680,718"/>
-<text x="553" y="709" class="net">FANS_5V</text>
-<polyline class="wire" points="553,746 680,746"/>
-<text x="553" y="737" class="net">EXHAUST_EN</text>
-<polyline class="symbol" points="768,811 768,818"/>
-<polyline class="symbol" points="757,818 779,818"/>
-<polyline class="symbol" points="761,823 775,823"/>
-<polyline class="symbol" points="765,828 771,828"/>
-<polyline class="wire" points="856,718 992,718"/>
-<text x="925" y="709" class="net" text-anchor="middle">M2_5V</text>
-</g>
-<g id="M2">
-<rect class="part" x="992" y="672" width="173" height="134"/>
-<text x="1003" y="699" class="ref">M2 · Exhaust</text>
-<text x="1003" y="723" class="pin">2 +5V</text>
-<text x="1003" y="757" class="pin">1 GND</text>
-<text x="1003" y="785" class="pin">3 TACH</text>
-<polyline class="wire" points="992,752 965,752"/>
-<polyline class="symbol" points="965,752 965,759"/>
-<polyline class="symbol" points="954,759 976,759"/>
-<polyline class="symbol" points="958,764 972,764"/>
-<polyline class="symbol" points="962,769 968,769"/>
-<polyline class="wire" points="992,780 873,780"/>
-<text x="873" y="771" class="net">M2_TACH</text>
-<circle class="junction" cx="906" cy="780" r="4"/>
-<polyline class="wire" points="906,780 906,835 928,835"/>
-<rect class="part" x="928" y="828" width="40" height="14"/>
-<text x="948" y="823" class="ref" text-anchor="middle">R4</text>
-<polyline class="wire" points="968,835 1025,835"/>
-<text x="1025" y="827" class="net" text-anchor="end">+3V3</text>
-</g>
-<text x="54" y="866" class="note">Connect both fan grounds and the Q1 trigger ground to common GND.</text>
-<text x="54" y="890" class="note">R1, R3 and R4 are 10 kΩ. K marks the cathode of D1.</text>
-<polyline class="divider" points="32,906 1168,906"/>
-<text x="32" y="932" class="note">Matching net labels are connected. K1 contacts are shown with the coil de-energized.</text>
+<rect class="part" x="233" y="675" width="183" height="144"/>
+<text x="246" y="701" class="ref" text-anchor="start">Q2 · Coil MOSFET</text>
+<polyline class="wire" points="54,730 233,730"/>
+<text x="242" y="735" class="pin" text-anchor="start">VIN+</text>
+<text x="54" y="722" class="net" text-anchor="start">CTRL_12V</text>
+<text x="242" y="769" class="pin" text-anchor="start">VIN−</text>
+<polyline class="wire" points="233,764 194,764"/>
+<polyline class="symbol" points="194,764 194,771"/>
+<polyline class="symbol" points="183,771 205,771"/>
+<polyline class="symbol" points="187,776 201,776"/>
+<polyline class="symbol" points="191,781 197,781"/>
+<polyline class="wire" points="54,799 233,799"/>
+<text x="242" y="804" class="pin" text-anchor="start">TRIG</text>
+<text x="54" y="791" class="net" text-anchor="start">EXHAUST_EN</text>
+<circle class="junction" cx="160" cy="799" r="4"/>
+<polyline class="wire" points="160,799 160,816"/>
+<rect class="part" x="153" y="816" width="14" height="30"/>
+<polyline class="symbol" points="160,846 160,853"/>
+<polyline class="symbol" points="149,853 171,853"/>
+<polyline class="symbol" points="153,858 167,858"/>
+<polyline class="symbol" points="157,863 163,863"/>
+<text x="143" y="837" class="ref" text-anchor="end">R2</text>
+<text x="407" y="722" class="pin" text-anchor="end">OUT+</text>
+<text x="407" y="797" class="pin" text-anchor="end">OUT−</text>
+<polyline class="wire" points="416,730 533,730 533,749"/>
+<polyline class="wire" points="533,787 533,805 416,805"/>
+<rect class="part" x="522" y="749" width="22" height="38"/>
+<text x="549" y="773" class="ref" text-anchor="start">K2 coil</text>
+<text x="515" y="747" class="pin" text-anchor="end">Coil +</text>
+<text x="515" y="800" class="pin" text-anchor="end">Coil −</text>
+<circle class="junction" cx="533" cy="730" r="4"/>
+<circle class="junction" cx="533" cy="805" r="4"/>
+<polyline class="wire" points="533,730 632,730 632,759"/>
+<polyline class="symbol" points="622,759 642,759"/>
+<polyline class="symbol" points="623,778 632,759 641,778 623,778"/>
+<text x="646" y="778" class="ref" text-anchor="start">D2</text>
+<text x="646" y="760" class="pin" text-anchor="start">K</text>
+<polyline class="wire" points="632,778 632,805 533,805"/>
+<rect class="part" x="1010" y="685" width="155" height="119"/>
+<text x="1023" y="709" class="ref" text-anchor="start">M2 · Exhaust</text>
+<text x="1023" y="737" class="pin" text-anchor="start">2 +5V</text>
+<text x="1023" y="763" class="pin" text-anchor="start">1 GND</text>
+<text x="1023" y="789" class="pin" text-anchor="start">3 TACH</text>
+<polyline class="wire" points="1010,758 966,758"/>
+<polyline class="symbol" points="966,758 966,765"/>
+<polyline class="symbol" points="955,765 977,765"/>
+<polyline class="symbol" points="959,770 973,770"/>
+<polyline class="symbol" points="963,775 969,775"/>
+<polyline class="wire" points="1010,784 710,784"/>
+<text x="710" y="776" class="net" text-anchor="start">M2_TACH</text>
+<circle class="junction" cx="840" cy="784" r="4"/>
+<polyline class="wire" points="840,784 840,821 868,821"/>
+<rect class="part" x="868" y="814" width="41" height="14"/>
+<text x="888" y="809" class="ref" text-anchor="middle">R4</text>
+<polyline class="wire" points="909,821 981,821"/>
+<text x="981" y="814" class="net" text-anchor="end">+3V3</text>
+<polyline class="wire" points="710,732 814,732"/>
+<text x="710" y="721" class="net" text-anchor="start">FANS_5V</text>
+<circle class="terminal" cx="818" cy="732" r="3.5"/>
+<circle class="terminal" cx="870" cy="732" r="3.5"/>
+<polyline class="symbol" points="821.5,732 861,710"/>
+<text x="844" y="699" class="ref" text-anchor="middle">K2 · NO</text>
+<text x="818" y="755" class="pin" text-anchor="middle">COM</text>
+<text x="870" y="755" class="pin" text-anchor="middle">NO</text>
+<polyline class="wire" points="874,732 1010,732"/>
+<text x="967" y="722" class="net" text-anchor="end">M2_5V</text>
+<rect class="part" x="1010" y="863" width="155" height="119"/>
+<text x="1019" y="887" class="ref" text-anchor="start">M1 · Circulation</text>
+<text x="1023" y="915" class="pin" text-anchor="start">2 +5V</text>
+<text x="1023" y="941" class="pin" text-anchor="start">1 GND</text>
+<text x="1023" y="967" class="pin" text-anchor="start">3 TACH</text>
+<polyline class="wire" points="1010,936 966,936"/>
+<polyline class="symbol" points="966,936 966,943"/>
+<polyline class="symbol" points="955,943 977,943"/>
+<polyline class="symbol" points="959,948 973,948"/>
+<polyline class="symbol" points="963,953 969,953"/>
+<polyline class="wire" points="1010,962 710,962"/>
+<text x="710" y="954" class="net" text-anchor="start">M1_TACH</text>
+<circle class="junction" cx="840" cy="962" r="4"/>
+<polyline class="wire" points="840,962 840,999 868,999"/>
+<rect class="part" x="868" y="992" width="41" height="14"/>
+<text x="888" y="987" class="ref" text-anchor="middle">R3</text>
+<polyline class="wire" points="909,999 981,999"/>
+<text x="981" y="992" class="net" text-anchor="end">+3V3</text>
+<polyline class="wire" points="710,910 1010,910"/>
+<text x="710" y="900" class="net" text-anchor="start">FANS_5V</text>
+<text x="54" y="912" class="note" text-anchor="start">K2 switches the positive 5 V feed to M2.</text>
+<text x="54" y="936" class="note" text-anchor="start">Both fan grounds connect directly to common GND.</text>
+<text x="54" y="960" class="note" text-anchor="start">Connect each MOSFET module’s signal GND to common GND.</text>
+<text x="54" y="984" class="note" text-anchor="start">R1–R4 are 10 kΩ. K marks the cathode of each diode.</text>
+<polyline class="divider" points="32,1031 1168,1031"/>
+<text x="32" y="1057" class="note" text-anchor="start">Matching net labels are connected. Relay contacts are drawn with coils de-energized.</text>
 </svg>
