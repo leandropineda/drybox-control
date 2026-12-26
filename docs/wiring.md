@@ -1,67 +1,28 @@
-# Wiring
+# Wiring and schematics
 
-See the [electrical schematic](schematic.md) for the circuit symbols, supply rails, and relay contact and coil connections.
+The two sheets use the terminal names printed on each module. A filled dot marks a junction. Matching net labels connect across sheets. Each pair of coil and contact symbols with the same K number belongs to one relay.
 
-The diagrams describe the 12 V brick and HW-64 build. Repeated net names are electrical connections across sections and sheets. A filled dot is a junction. The relay contact and coil marked K1 belong to the same relay.
+## Sheet 1 · Power and fans
 
-Sheet 1 shows both fans together. R3 is the same 10 kΩ pull-up shown for M1 on sheet 2.
+![Power wiring with the heater cutoff, both MOSFET modules, both relay coils and contacts, and both fan tach connections](wiring-power.svg)
 
-## Sheet 1 · Power and independent heater limit
+[Open the full-size power and fan sheet](wiring-power.svg)
 
-![Power and independent heater limit wiring with M2 exhaust and M1 circulation fans together](wiring-power.svg)
+- **Q1 and K1 control the heater.** Q1 switches the heater return. The normally closed TCO1 carries K1 coil current. If TCO1 opens, K1 opens the heater's 12 V feed independently of the ESP32.
+- **Q2 drives K2 for the exhaust.** The spare XY-MOS-style board switches the 12 V relay coil on its low side. K2 COM receives fused 5 V and K2 NO feeds M2 pin 2. Wire M2 pin 1 straight to GND so its tach stays referenced to the ESP32. Use the relay datasheet to identify the coil, COM and NO terminals. [XY-MOS markings](https://make.epfl.ch/storage/media/1426/Module_D4184.pdf) · [Example 12 V relay datasheet](https://omronfs.omron.com/en_US/ecb/products/pdf/en-g5v_1.pdf)
+- **Use the regulated 5 V rail for both fans.** M1 pin 3 goes to GPIO27 via the M1_TACH net. M2 pin 3 goes to GPIO19 via the M2_TACH net. Each has its own 10 kΩ pull-up to 3.3 V. [Noctua pinout](https://www.noctua.at/en/products/nf-a6x15-5v/specifications)
 
-[Open full-size wiring diagram with both fans](wiring-power.svg)
+Fit F1 close to the inlet and keep the fuses outside the heated chamber. Use a common ground distribution point for heater and fan returns. The boards are assumed to be active-high, low-side modules with VIN+ and OUT+ common. Check their markings, confirm 3.3 V trigger operation and verify that each output stays off at reset. If a board has an isolated trigger input, follow its documented input return wiring. Set the buck to 5.0 V before plugging in either fan.
 
-Use 3-pin NF-A6x15 5V fans for M1 and M2. The buck supplies both fans. M1 has constant power. Q2 switches the positive 5 V feed to M2 and leaves its ground tied to the ESP32 ground for tach feedback. Before powering M2, use the 5 V load-switch wiring on this sheet. The older 12 V exhaust wiring exceeds the Noctua's supply rating.
+## Sheet 2 · ESP32 and peripherals
 
-The normally closed temperature limit TCO1 carries only K1 coil current. If TCO1 opens, K1 releases and its normally open contact removes 12 V from Q1 and the heater. Q1 independently switches the heater's low side during normal operation. K1 stays energized while the drybox is powered and the temperature limit is closed.
+![ESP32 header connections for the two fan tach inputs, MOSFET commands, SHT31, LCD, and encoder](wiring-control.svg)
 
-| Net or point | Connections |
-| --- | --- |
-| +12_RAW | J1 positive to F1 input. Locate F1 close to the power inlet. |
-| +12_FUSED | F1 output to K1 terminal 30 and F3 input. |
-| HEAT_12V | K1 normally open terminal 87 to Q1 VIN+. Q1 OUT+ and OUT− go to H1. |
-| CTRL_12V | F3 output to U2 IN+ and TCO1 input. |
-| K1 coil + | TCO1 output to K1 terminal 86 and D1 cathode. Terminal 85 and D1 anode go to ground. |
-| +5V | U2 OUT+ set to 5.0 V. Feeds the DevKit 5 V input, M1 pin 2, F2 input, the LCD, and the level shifter's high-voltage side. |
-| M2_5V | Q2 VOUT to M2 pin 2. D2 cathode goes to M2_5V and anode to GND. |
-| GND | J1 negative, Q1 VIN− and signal ground, Q2 GND, both fans' pin 1, K1 terminal 85, buck ground, and control wiring ground. Use a distribution point for power returns so heater and fan current stays out of the ESP32 signal wiring. |
+[Open the full-size ESP32 sheet](wiring-control.svg)
 
-The Q1 drawing assumes an XY-MOS-style module with separate load terminals and low-side switching. Check its terminal markings, default-off behavior, 3.3 V trigger compatibility, and voltage drop under load. If its trigger input is isolated, follow the module's documented input return wiring and recheck reset behavior.
+Use one DevKit power input at a time. For USB bench power, disconnect the buck's 5 V feed to the DevKit and keep signal ground common. The SHT31 uses the 3.3 V side of the bus. A verified 3.3 V LCD backpack can share that bus directly.
 
-### Q2 TPS22918 connections
-
-| Pin on the IC | Connection |
-| --- | --- |
-| 1 VIN | F2 output from the regulated 5 V rail. Place C1 from VIN to GND next to the IC. |
-| 2 GND | Shared GND. |
-| 3 ON | GPIO26 with R2, 10 kΩ, to GND. |
-| 4 CT | Open for the default rise time. |
-| 5 QOD | Connect to VOUT for output discharge when Q2 is off. |
-| 6 VOUT | M2_5V. |
-
-Match the labels of a populated load-switch module to this table. R2 holds ON low during reset. With the heater disconnected, check that M2 stops when commanded off and both fans stay within their supply rating during switching. [TPS22918 datasheet](https://www.ti.com/lit/ds/symlink/tps22918.pdf)
-
-Mount the fuse holders outside the heated chamber. Keep the 12 V high-current wiring physically clear of the encoder, I²C, and tachometer wiring.
-
-## Sheet 2 · ESP32, display, encoder and fans
-
-![ESP32 control and peripherals wiring](wiring-control.svg)
-
-[Open full-size control diagram](wiring-control.svg)
-
-| ESP32 connection | Peripheral |
-| --- | --- |
-| 5V, GND | Regulated 5 V rail and shared ground. Use the DevKit's documented 5 V input. Unplug this feed when powering it from USB. |
-| GPIO21 SDA, GPIO22 SCL | 3.3 V side of the I²C bus. Connect U3 SHT31 here, along with U4's LV channels. Power U3 and U4 LV from 3.3 V. |
-| U4 HV SDA and SCL | LCD1 SDA and SCL. The LCD and U4 HV use 5 V with shared ground. If the backpack is verified to use 3.3 V logic, use a compatible direct bus connection. |
-| GPIO32, GPIO33, GPIO23 | HW-040 CLK, DT, and push switch respectively. Connect its supply to 3.3 V and its ground to GND. |
-| GPIO27 | M1 tach output with R3 pull-up to 3.3 V. The firmware expects two pulses per revolution. On the 3-pin NF-A6x15 5V, connect pin 1 to GND, pin 2 to the regulated 5 V rail, and pin 3 to the tach input. |
-| GPIO19 | M2 tach output with its own R4 pull-up to 3.3 V. Connect pin 1 to GND, pin 2 to M2_5V, and pin 3 to GPIO19. |
-| GPIO25 | Heater MOSFET Q1 TRIG. R1 pulls this input to GND in hardware when the GPIO is high impedance. |
-| GPIO26 | Q2 high-side load-switch ON. R2 holds this input low when the GPIO is high impedance. |
-
-Use the fan's connector pinout for its exact model. Confirm stable RPM and correct airflow direction with both fans mounted. RPM indicates that the rotors are turning. Verify the independent thermal cutoff separately.
+With the heater disconnected, verify that M2 stops and its RPM falls to zero between purges. Check airflow direction with both fans mounted. Exercise each tach fault and the independent thermal cutoff separately.
 
 ## Commissioning the heater
 
