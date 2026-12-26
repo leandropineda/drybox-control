@@ -1,22 +1,22 @@
 # Wiring and schematics
 
-The two sheets use the terminal names printed on each module. A filled dot marks a junction. Matching net labels connect across sheets. Each pair of coil and contact symbols with the same K number belongs to one relay.
+The two sheets use the terminal names printed on each module. A filled dot marks a junction. Matching net labels connect across sheets. K1's coil and contact symbols refer to the same relay.
 
 ## Sheet 1 · Power and fans
 
-![Power wiring with the heater cutoff, both MOSFET modules, both relay coils and contacts, and both fan tach connections](wiring-power.svg)
+![Power wiring for the heater MOSFET, cutoff relay, 5 V exhaust switch and both fan tach inputs](wiring-power.svg)
 
 [Open the full-size power and fan sheet](wiring-power.svg)
 
-- **Q1 and K1 control the heater.** Q1 switches the heater return. The normally closed TCO1 carries K1 coil current. If TCO1 opens, K1 opens the heater's 12 V feed independently of the ESP32.
-- **Q2 drives K2 for the exhaust.** The spare XY-MOS-style board switches the 12 V relay coil on its low side. K2 COM receives fused 5 V and K2 NO feeds M2 pin 2. Wire M2 pin 1 straight to GND so its tach stays referenced to the ESP32. Use the relay datasheet to identify the coil, COM and NO terminals. [XY-MOS markings](https://make.epfl.ch/storage/media/1426/Module_D4184.pdf) · [Example 12 V relay datasheet](https://omronfs.omron.com/en_US/ecb/products/pdf/en-g5v_1.pdf)
-- **Use the regulated 5 V rail for both fans.** M1 pin 3 goes to GPIO27 via the M1_TACH net. M2 pin 3 goes to GPIO19 via the M2_TACH net. Each has its own 10 kΩ pull-up to 3.3 V. [Noctua pinout](https://www.noctua.at/en/products/nf-a6x15-5v/specifications)
+- **Q1 switches the heater return.** K1's normally open contact is in series with the heater's 12 V feed. TCO1 carries only K1 coil current. If TCO1 opens, K1 drops out even if Q1 is stuck on. Identify COM, NO and both coil terminals from the selected relay's datasheet. [XY-MOS markings](https://make.epfl.ch/storage/media/1426/Module_D4184.pdf)
+- **U4 switches the exhaust fan's positive feed.** Set the Pololu 2810 slide to OFF. Connect `ON` to GPIO26, `VIN` to fused fan power and `VOUT` to M2 pin 2. Connect U4 GND and M2 pin 1 to common GND. [Pololu 2810 wiring](https://www.pololu.com/product/2810)
+- **F2 protects both 5 V fan feeds.** Connect M1 pin 2 directly to the fused fan supply so circulation runs whenever 5 V is available. M1 pin 3 goes to GPIO27 and M2 pin 3 goes to GPIO19. Each tach has a separate 10 kΩ pull-up to 3.3 V. [Noctua pinout](https://www.noctua.at/en/products/nf-a6x15-5v/specifications)
 
-Put the recessed XT30 contacts on the 12 V supply lead and verify polarity at J1 with a meter. Fit F1 close to the inlet and keep the fuses outside the heated chamber. Use a common ground distribution point for heater and fan returns. Check the XY-MOS terminal markings, confirm active-high triggering at 3.3 V and verify that each output stays off at reset. Set the buck to 5.0 V before plugging in either fan.
+Put the recessed XT30 contacts on the 12 V supply lead and verify polarity at J1 with a meter. Fit F1 close to the inlet and keep the fuses outside the heated chamber. Use a common ground distribution point for heater and fan returns. Route the heater current through appropriately rated wire and terminals. Confirm active-high triggering of Q1 at 3.3 V and verify that Q1 and U4 stay off at reset. Set the buck to 5.0 V before plugging in either fan.
 
 ## Sheet 2 · ESP32 and peripherals
 
-![ESP32 header connections for both fan tach inputs, MOSFET commands, SHT30, and the SPI TFT with EC11](wiring-control.svg)
+![ESP32 header connections for both fan tach inputs, heater and exhaust controls, SHT30, and the SPI TFT with EC11](wiring-control.svg)
 
 [Open the full-size ESP32 sheet](wiring-control.svg)
 
@@ -30,16 +30,17 @@ With the heater disconnected, verify that M2 stops and its RPM falls to zero bet
 
 ## Commissioning the heater
 
-- Keep the 230 °C-rated PTC surface and its radiant heat away from the tote, printed supports, spool, fan, and ordinary wire. Use a metal mount and guard with a cool-side circulation fan blowing toward the element.
+- Keep the hot PTC surface and its radiant heat away from the tote, printed supports, spool, fan, and ordinary wire. Use a metal mount and guard with a cool-side circulation fan blowing toward the element.
 - Measure current from a cold start with the correct supply, airflow, and enclosure assembled. Check each fuse against the wire size, steady current, cold-start pulse, and holder rating. Confirm the brick does not drop out or sag enough to reset the controller.
 - Establish the normal and maximum allowable temperature at the independent limit's mounting point. Use a temperature-rated probe and select the cutoff trip point and installation method from the component data. Account for temperature rise after power cuts. Exposed cutoff bodies and leads require the insulation specified by their manufacturer.
-- Verify the independent cut before connecting the heater. Use an indicator load and open the TCO1 circuit while commanding Q1 on. Confirm the relay releases and the load loses power. Verify the actual cutoff's response using a controlled heat source and the manufacturer's test method. Also check that GPIO25 is off at power-up and reset.
-- With protections installed and verified, supervise the first empty-box run and measure temperature at the spool position and around the heater, mount, and enclosure. Check the cold-start load and that the chamber stays within its material limits.
+- Verify the independent cut with an indicator load before connecting the heater. Command Q1 on and open the TCO1 circuit. Confirm the load loses power while Q1 is still commanded on. Verify the cutoff's thermal response and interruption of the actual diode-suppressed coil circuit using the manufacturer's test guidance. Fit a fresh cutoff of the same spec after a one-shot test.
+- With the same indicator load, verify that losing the circulation tach, the exhaust tach during a purge, or the SHT30 drops the heater command. Confirm power restoration or reset leaves the heater off until you start a new cycle locally.
+- Supervise commissioning runs. With the enclosure assembled, check cold-start current and measure temperatures at the spool position, around the heater and mount, at the independent limit, and near the surrounding materials. Verify the independent limit location and trip point against fault conditions such as lost airflow using a controlled test setup.
 
 ## Technical references
 
 - [Independent temperature limit and contactor](https://www.watlow.com/-/media/documents/user-manuals/series-c-users-manual-rev-f.ashx#page=11)
-- [Thermal cutoff ratings and installation](https://www.sensience.com/wp-content/uploads/2022/12/Microtemp_Catalog.pdf)
+- [Thermal cutoff DC ratings, testing and installation](https://www.sensience.com/wp-content/uploads/2025/01/Thermal-Fuse-Application-Notes.pdf#page=9)
 - [Noctua tachometer and PWM wiring](https://www.noctua.at/en/support/faqs/microcontroller-guide-pwm-setup-and-rpm-monitoring)
 - [Noctua NF-A6x15 5V pinout](https://www.noctua.at/en/products/nf-a6x15-5v/specifications)
 - [ESP32 DevKitC headers and power inputs](https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32/esp32-devkitc/user_guide.html)

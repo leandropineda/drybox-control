@@ -120,7 +120,7 @@ int main() {
     prepare(cycle, 299999, 40, 1200, 0);
     assert(!cycle.exhaust() && cycle.heating());
     prepare(cycle, 300000, 40, 1200, 0);
-    assert(cycle.exhaust());
+    assert(cycle.exhaust() && !cycle.heating());
     sample_through(cycle, 302, 318, 40);
     prepare(cycle, 319999);
     assert(cycle.exhaust());
@@ -174,8 +174,12 @@ int main() {
     prepare(cycle, 0);
     select_start(cycle);
     cycle.press(0);
-    sample_through(cycle, 0, 300, 40);
-    prepare(cycle, 305000);
+    sample_through(cycle, 0, 298, 40);
+    prepare(cycle, 300000, 44.5, 1200, 0);
+    assert(cycle.exhaust() && !cycle.heating());
+    prepare(cycle, 304999, 44.5);
+    assert(cycle.exhaust() && !cycle.heating());
+    prepare(cycle, 305000, 44.5);
     assert(cycle.exhaust() && cycle.heating());
     prepare(cycle, 306000, 40, 1200, 0);
     assert(cycle.faulted() && !cycle.heating() && !cycle.running());

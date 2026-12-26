@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 740" width="1080" height="740" role="img" aria-labelledby="title description">
 <title id="title">Drybox wiring · ESP32, SHT30 and TFT</title>
-<desc id="description">The 38-pin ESP32-WROOM-32D connects by I²C to the SHT30 and by SPI to the 2.4-inch ST7789 display. Its 12-pin combined display and encoder header is drawn in silkscreen order. The two fan tach lines and both MOSFET commands connect to sheet 1.</desc>
+<desc id="description">The 38-pin ESP32-WROOM-32D connects by I²C to the SHT30 and by SPI to the 2.4-inch ST7789 display. Its 12-pin combined display and encoder header is drawn in silkscreen order. The two fan tach lines and the heater and exhaust controls connect to sheet 1.</desc>
 <style>
 text{fill:#203642;font:18px system-ui,sans-serif}
 .heading{font-weight:700;font-size:27px}.ref{font-weight:700}
@@ -143,5 +143,5 @@ text{fill:#203642;font:18px system-ui,sans-serif}
 <polyline class="symbol" points="570,655 576,655"/>
 </g>
 <polyline class="divider" points="32,695 1048,695"/>
-<text x="32" y="721" class="note" text-anchor="start">Use one DevKit power input at a time. Both fan pull-ups and MOSFET modules are on sheet 1.</text>
+<text x="32" y="721" class="note" text-anchor="start">Use one DevKit power input at a time. Wire the fan pull-ups and the heater and exhaust switches as shown on sheet 1.</text>
 </svg>

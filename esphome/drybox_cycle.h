@@ -86,12 +86,13 @@ class DryboxCycle {
       cooling_ = false;
     const uint32_t elapsed = now - cycle_started_at_;
     set_exhaust(cooling_ || (running_ && (!exhaust_verified_ || elapsed % PURGE_INTERVAL_MS < PURGE_MS)), now);
+    const bool exhaust_spinning_up = exhaust_on_ && now - exhaust_started_at_ < EXHAUST_SPINUP_MS;
 
     if (temperature_ok(now) && temperature_ >= HIGH_LIMIT_C) {
       trip(Fault::Overtemperature, now);
       return;
     }
-    if (exhaust_on_ && now - exhaust_started_at_ >= EXHAUST_SPINUP_MS) {
+    if (exhaust_on_ && !exhaust_spinning_up) {
       if (!exhaust_tach_.ok(now)) {
         trip(Fault::ExhaustFan, now);
         return;
@@ -112,9 +113,10 @@ class DryboxCycle {
     }
 
     if (heater_enabled_ && exhaust_verified_) {
-      // The initial purge proves both fans before the thermostat can call for heat.
-      heating_ = temperature_ < (heating_ ? target_ : target_ - 1.0f);
-      check_heat_progress(now);
+      const bool heat_demand = temperature_ < (heat_demand_ ? target_ : target_ - 1.0f);
+      heating_ = heat_demand && !exhaust_spinning_up;
+      // Keep the no-rise timer running through brief pauses for exhaust spin-up.
+      check_heat_progress(heat_demand, now);
     }
   }
 
@@ -224,7 +226,7 @@ class DryboxCycle {
   void finish(uint32_t now) {
     running_ = false;
     heating_ = false;
-    checking_heat_progress_ = false;
+    heat_demand_ = false;
     cooling_ = true;
     cooling_started_at_ = now;
     set_exhaust(true, now);
@@ -238,13 +240,12 @@ class DryboxCycle {
     fault_ = fault;
   }
 
-  void check_heat_progress(uint32_t now) {
-    if (!heating_) {
-      checking_heat_progress_ = false;
+  void check_heat_progress(bool heat_demand, uint32_t now) {
+    const bool demand_started = heat_demand && !heat_demand_;
+    heat_demand_ = heat_demand;
+    if (!heat_demand)
       return;
-    }
-    if (!checking_heat_progress_ || temperature_ >= progress_temperature_ + 0.5f) {
-      checking_heat_progress_ = true;
+    if (demand_started || temperature_ >= progress_temperature_ + 0.5f) {
       progress_temperature_ = temperature_;
       progress_at_ = now;
     } else if (now - progress_at_ >= HEAT_PROGRESS_MS) {
@@ -264,7 +265,7 @@ class DryboxCycle {
   bool exhaust_on_ = false;
   bool exhaust_verified_ = false;
   bool have_temperature_ = false;
-  bool checking_heat_progress_ = false;
+  bool heat_demand_ = false;
   bool update_in_progress_ = false;
   float temperature_ = 0;
   FanTach circulation_;
