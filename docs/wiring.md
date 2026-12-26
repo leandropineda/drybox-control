@@ -12,15 +12,19 @@ The two sheets use the terminal names printed on each module. A filled dot marks
 - **Q2 drives K2 for the exhaust.** The spare XY-MOS-style board switches the 12 V relay coil on its low side. K2 COM receives fused 5 V and K2 NO feeds M2 pin 2. Wire M2 pin 1 straight to GND so its tach stays referenced to the ESP32. Use the relay datasheet to identify the coil, COM and NO terminals. [XY-MOS markings](https://make.epfl.ch/storage/media/1426/Module_D4184.pdf) · [Example 12 V relay datasheet](https://omronfs.omron.com/en_US/ecb/products/pdf/en-g5v_1.pdf)
 - **Use the regulated 5 V rail for both fans.** M1 pin 3 goes to GPIO27 via the M1_TACH net. M2 pin 3 goes to GPIO19 via the M2_TACH net. Each has its own 10 kΩ pull-up to 3.3 V. [Noctua pinout](https://www.noctua.at/en/products/nf-a6x15-5v/specifications)
 
-Fit F1 close to the inlet and keep the fuses outside the heated chamber. Use a common ground distribution point for heater and fan returns. The boards are assumed to be active-high, low-side modules with VIN+ and OUT+ common. Check their markings, confirm 3.3 V trigger operation and verify that each output stays off at reset. If a board has an isolated trigger input, follow its documented input return wiring. Set the buck to 5.0 V before plugging in either fan.
+Put the recessed XT30 contacts on the 12 V supply lead and verify polarity at J1 with a meter. Fit F1 close to the inlet and keep the fuses outside the heated chamber. Use a common ground distribution point for heater and fan returns. Check the XY-MOS terminal markings, confirm active-high triggering at 3.3 V and verify that each output stays off at reset. Set the buck to 5.0 V before plugging in either fan.
 
 ## Sheet 2 · ESP32 and peripherals
 
-![ESP32 header connections for the two fan tach inputs, MOSFET commands, SHT31, LCD, and encoder](wiring-control.svg)
+![ESP32 header connections for both fan tach inputs, MOSFET commands, SHT30, and the SPI TFT with EC11](wiring-control.svg)
 
 [Open the full-size ESP32 sheet](wiring-control.svg)
 
-Use one DevKit power input at a time. For USB bench power, disconnect the buck's 5 V feed to the DevKit and keep signal ground common. The SHT31 uses the 3.3 V side of the bus. A verified 3.3 V LCD backpack can share that bus directly.
+Use the 38-pin ESP32-WROOM-32D DevKitC-style board. Match the header's printed GPIO labels. For USB bench power, disconnect the buck's 5 V feed to the DevKit and keep signal ground common. The SHT30 uses 3.3 V and the existing `sht3xd` driver at 0x44. [ESPHome SHT3x integration](https://esphome.io/components/sensor/sht3xd/)
+
+The drawing follows the 12-pin header on the **2.4-inch ST7789 + EC11 V1.2** board. On that header, **SCL and SDA are SPI clock and data**. The SHT30's I²C clock and data use separate GPIOs. The encoder's PUSH is the front-panel click input.
+
+Use 3.3 V at VCC. Leave K0 unused. Start with BLK open for the board's default backlight behavior. If the backlight stays dark, verify BLK's circuit before wiring it. [ESPHome TFT backlight notes](https://esphome.io/components/display/mipi_spi/#lcd-backlights)
 
 With the heater disconnected, verify that M2 stops and its RPM falls to zero between purges. Check airflow direction with both fans mounted. Exercise each tach fault and the independent thermal cutoff separately.
 

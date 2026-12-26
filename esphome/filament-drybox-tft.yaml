@@ -1,0 +1,82 @@
+packages:
+  drybox: !include filament-drybox.yaml
+
+substitutions:
+  tft_rotation: "90"
+
+spi:
+  clk_pin: GPIO18
+  mosi_pin: GPIO13
+
+font:
+  - file: "gfonts://Roboto"
+    id: ui_font
+    size: 19
+  - file: "gfonts://Roboto"
+    id: status_font
+    size: 28
+
+display:
+  - id: !remove character_lcd
+  - platform: mipi_spi
+    model: ST7789V
+    rotation: ${tft_rotation}
+    cs_pin: GPIO16
+    dc_pin: GPIO17
+    reset_pin: GPIO14
+    data_rate: 10MHz
+    update_interval: 1s
+    lambda: |-
+      const auto &dryer = drybox;
+      const float temperature = id(chamber_temperature).state;
+      const float humidity = id(chamber_humidity).state;
+      const auto font = id(ui_font);
+      const auto large = id(status_font);
+      const int width = it.get_width();
+      const Color foreground(238, 243, 248);
+      const Color dimmed(166, 181, 196);
+      const Color selected(101, 208, 215);
+      const Color fault_color(255, 134, 115);
+      const auto show_rpm = [&](int x, const char *fan, float rpm) {
+        if (std::isfinite(rpm))
+          it.printf(x, 64, font, dimmed, "%s %.0f RPM", fan, rpm);
+        else
+          it.printf(x, 64, font, dimmed, "%s -- RPM", fan);
+      };
+
+      it.fill(Color(18, 26, 36));
+      if (std::isfinite(temperature) && std::isfinite(humidity)) {
+        it.printf(12, 12, large, foreground, "%.1f °C", temperature);
+        it.printf(width - 12, 20, font, foreground, TextAlign::TOP_RIGHT, "%.0f%% RH", humidity);
+      } else {
+        it.print(12, 20, font, foreground, "Waiting for SHT30");
+      }
+      show_rpm(12, "M1", id(circulation_rpm).state);
+      show_rpm(width / 2 + 6, "M2", id(exhaust_rpm).state);
+      it.horizontal_line(12, 102, width - 24, dimmed);
+
+      if (dryer.faulted()) {
+        it.print(12, 122, large, fault_color, dryer.fault_message());
+      } else if (dryer.running()) {
+        const auto minutes = (dryer.seconds_remaining(millis()) + 59) / 60;
+        const char *phase = dryer.heating() ? "Heating" : dryer.state();
+        it.print(12, 122, large, selected, phase);
+        it.printf(12, 165, font, foreground, "%lu:%02lu remaining",
+                  static_cast<unsigned long>(minutes / 60), static_cast<unsigned long>(minutes % 60));
+      } else if (dryer.cooling()) {
+        it.print(12, 122, large, selected, "Cooling");
+      } else {
+        const char marker = dryer.editing() ? '*' : '>';
+        switch (dryer.menu()) {
+          case DryboxCycle::Menu::Temperature:
+            it.printf(12, 122, large, selected, "%c Temp %d °C", marker, dryer.target());
+            break;
+          case DryboxCycle::Menu::Duration:
+            it.printf(12, 122, large, selected, "%c Time %d:%02d", marker,
+                      dryer.duration_minutes() / 60, dryer.duration_minutes() % 60);
+            break;
+          case DryboxCycle::Menu::Start:
+            it.print(12, 122, large, selected, dryer.heater_enabled() ? "> Start drying" : "> Start bench");
+            break;
+        }
+      }

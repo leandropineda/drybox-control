@@ -4,7 +4,7 @@ An ESP32 controller for Werner Riemann's heated and ventilated filament drybox. 
 
 - [Materials and quantities](docs/BOM.md)
 - [Wiring and schematics](docs/wiring.md)
-- [ESPHome configuration](esphome/filament-drybox.yaml)
+- [ESPHome configuration for the SPI TFT and EC11](esphome/filament-drybox-tft.yaml)
 
 ## Operation
 
@@ -20,20 +20,22 @@ Home Assistant receives read-only chamber temperature, humidity, circulation RPM
 
 1. Leave the heater physically disconnected. Use a data-capable USB cable or the regulated 5 V rail to power the DevKit, one source at a time.
 2. Copy `esphome/secrets.example.yaml` to `esphome/secrets.yaml`. Enter your Wi-Fi credentials and a device-specific key for the encrypted API and OTA updates. The file is ignored by Git.
-3. With ESPHome 2026.12.1 or later, run the default bench build from the repository root.
+3. With ESPHome 2026.12.1 or later, run the 2.4-inch ST7789 bench build from the repository root. The heater is disabled by default.
 
    ```sh
-   esphome run esphome/filament-drybox.yaml
+   esphome run esphome/filament-drybox-tft.yaml
    ```
 
-4. Check the sensor readings, LCD, encoder direction, and both RPM readings. Start a bench cycle and confirm the exhaust starts immediately and its RPM drops to zero after the purge. Test the SHT31 and each tach separately. Interrupt the exhaust tach during a purge or before starting a cycle. Each failed input should end the cycle and display its fault.
+4. Check the SHT30 readings, display, encoder direction, and both RPM readings. Start a bench cycle and confirm the exhaust starts immediately and its RPM drops to zero after the purge. Test the SHT30 and each tach separately. Interrupt the exhaust tach during a purge or before starting a cycle. Each failed input should end the cycle and display its fault.
 5. Wire and verify the hardware limit with an indicator load. With the real heater still disconnected, the heat-enabled build can then exercise the MOSFET and relay using that load. Confirm the output is off through power-up, reset, and stop. Verify that opening the temperature limit removes heater output even while the controller commands heat.
 
    ```sh
-   esphome -s heater_enabled true run esphome/filament-drybox.yaml
+   esphome -s heater_enabled true run esphome/filament-drybox-tft.yaml
    ```
 
 6. Complete the [thermal and electrical checks](docs/wiring.md#commissioning-the-heater) before connecting the heater for a supervised test.
+
+For the original 16×2 PCF8574 display and separate encoder, use the [character LCD configuration](esphome/filament-drybox.yaml).
 
 ## Software checks
 

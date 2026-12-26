@@ -226,6 +226,7 @@ text_sensor:
 
 display:
   - platform: lcd_pcf8574
+    id: character_lcd
     dimensions: 16x2
     address: 0x27
     update_interval: 500ms

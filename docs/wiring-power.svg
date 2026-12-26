@@ -18,7 +18,8 @@ text{fill:#203642;font:18px system-ui,sans-serif}
 <polyline class="divider" points="32,61 1168,61"/>
 <text x="32" y="90" class="ref" text-anchor="start">DC input and distribution</text>
 <rect class="part" x="52" y="116" width="114" height="86"/>
-<text x="62" y="139" class="ref" text-anchor="start">J1 · 12 V</text>
+<text x="62" y="139" class="ref" text-anchor="start">J1 · XT30</text>
+<text x="62" y="163" class="note" text-anchor="start">12 V DC</text>
 <text x="154" y="167" class="pin" text-anchor="end">+</text>
 <text x="154" y="192" class="pin" text-anchor="end">−</text>
 <polyline class="wire" points="166,162 224,162"/>

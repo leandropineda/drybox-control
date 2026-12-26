@@ -4,16 +4,14 @@ The references match the [wiring diagrams](wiring.md). This build uses one 12 V 
 
 | Ref. | Qty. | Material | Specification or selection |
 | --- | ---: | --- | --- |
-| J1 | 1 | DC input plug and mating socket | Use a matching barrel jack with a published DC current rating, or a 15 A XT30 pair with the recessed contacts on the supply lead. Match polarity. |
+| J1 | 1 pair | XT30 DC input connector | Use the recessed-contact half on the 12 V supply lead. Verify polarity before connecting the drybox and fit strain relief. |
 | PSU | 1 | 12 V regulated DC supply | Reuse a NerdQAxe brick if its output rating accommodates the combined cold-start load. Start with the 10 A unit if available. |
 | F1–F3 | 3 sets | DC inline blade-fuse holders and matching fuses | F1 at the 12 V input, F2 on the 5 V exhaust branch after the buck, and F3 on the 12 V feed to the buck and both relay coils. Choose ratings and time-current curves for the measured loads and smallest protected conductors. |
-| U1 | 1 | ESP32-WROOM-32D or -32E DevKit | Classic ESP32, with an onboard USB-to-UART bridge and the GPIOs shown on the control sheet. |
+| U1 | 1 | 38-pin ESP32-WROOM-32D DevKitC-style board | Use the USB-C CP2102 board. Match the GPIO labels and verify the 5 V pin on your specific board. |
 | U2 | 1 | 12 V to 5 V adjustable buck converter | Reuse the HW-64 after checking its IC and testing the output with the DevKit, LCD, and both fans operating. Each NF-A6x15 5V is rated at up to 0.17 A. Allow for startup transients. |
-| U3 | 1 | SHT31-D I²C breakout | 3.3 V compatible, default address 0x44. |
-| U4 | 1 | Bidirectional 3.3 V to 5 V I²C level shifter | BSS138-type board for a 5 V LCD backpack, as drawn. A 3.3 V-compatible LCD interface can share the low-voltage bus directly. |
-| LCD1 | 1 | 16×2 HD44780-compatible display with I²C backpack | Reuse the existing LCD. The firmware defaults to a PCF8574-type backpack at 0x27. |
-| ENC1 | 1 | HW-040 rotary encoder with push switch | Reuse at 3.3 V. |
-| Q1, Q2 | 2 | Active-high DC low-side MOSFET modules | Reuse the 400 W dual-MOSFET boards if they accept a 3.3 V trigger. Q1 switches the heater and must handle its measured cold-start current. Q2 drives the K2 relay coil. |
+| U3 | 1 | SHT30 I²C breakout | Power from 3.3 V. ESPHome uses `sht3xd` at 0x44. Confirm the breakout address before mounting. |
+| LCD1, ENC1 | 1 assembly | 2.4-inch ST7789 TFT with EC11 encoder, V1.2 | 320×240 in landscape, 12-pin SPI and encoder header. Power the assembly from 3.3 V. |
+| Q1, Q2 | 2 | XY-MOS 400 W dual-MOSFET boards | Verify active-high switching from 3.3 V. Q1 switches the heater and must handle its measured cold-start current. Q2 drives the K2 relay coil. |
 | R1–R4 | 4 | 10 kΩ resistors, ¼ W | R1 and R2 hold Q1 and Q2 TRIG low at boot. R3 and R4 pull the two separate tach lines up to 3.3 V. |
 | M1, M2 | 2 | Noctua NF-A6x15 5V, 3-pin | Reuse both 60 × 60 × 15 mm fans. Mount M1 on the cool side of the heater and M2 at the exhaust vent. Both tach outputs produce two pulses per revolution. |
 | H1 | 1 | 12 V, 50 W electrically insulated ceramic PTC heater | Reuse after verifying mount, clearances, airflow, and current. The advertised element surface is around 230 °C. |
